@@ -54,7 +54,8 @@ the calendar if the total drops by half, which signals that setting was turned o
   include backfilled records, as the homepage ledger note says. Do not imply revenue.
 - Rebuild the PDF with Tectonic, check page count, extract text, render, and visually
   inspect changes.
-- Preserve original photos; serve optimized WebP derivatives.
+- The homepage links to the gallery only through “My photography” under Outside work.
+  Preserve original photos and serve optimized WebP derivatives.
 - X profile: `https://x.com/tokensmax`; GitHub: `https://github.com/adamruns`;
   LinkedIn: `https://www.linkedin.com/in/adam-robert-smith/`.
 - `docs/` is ignored and contains local-only preview tooling and private source notes.

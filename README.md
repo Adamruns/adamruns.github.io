@@ -17,7 +17,7 @@ alternatives are in ignored `docs/preview/`; they are not published.
 
 - `index.html`: résumé homepage with a hero, Experience (including a July 2026
   figures ledger), On GitHub, Education, Skills, Projects, Outside work, and Contact.
-- `photography.html`: full gallery with keyboard and touch image navigation.
+- `photography.html`: gallery linked from Outside work, with keyboard and touch navigation.
 - `about.html`, `experience.html`, `projects.html`, `contact.html`: legacy redirects.
 - `assets/css/style.css`: shared tokens, header, footer, gallery, and dialog styles.
 - `assets/css/afterglow.css`: homepage-only résumé layout.
