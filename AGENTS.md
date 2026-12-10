@@ -9,13 +9,13 @@ Keep the site vanilla HTML/CSS/JS: no framework, bundler, or application package
 - Adam selected the Afterglow palette on October 8, 2026, and on October 9, 2026
   asked for a résumé-focused rewrite aimed at employers and its deployment.
 - `master` deploys automatically; preserve `CNAME`.
-- CSS and JavaScript references use `?v=11`; bump every page's references when
+- CSS and JavaScript references use `?v=13`; bump every page's references when
   updating shared assets.
 
 ## Architecture
 
-`index.html` is the résumé homepage: hero, Experience, On GitHub (activity calendar),
-Education, Skills, Projects, Outside work, and Contact. `photography.html` contains the full gallery.
+`index.html` is the résumé homepage: hero, Experience, Projects, Education, Skills,
+Outside work, and Contact. `photography.html` contains the full gallery.
 `about.html`, `experience.html`, `projects.html`, and `contact.html` redirect old
 URLs to homepage anchors and include usable fallback links.
 Every full page shares the same `site-header` (wordmark, nav, Résumé button, mobile
@@ -34,6 +34,8 @@ so the mobile menu only collapses when scripting works. Native dialogs provide m
 semantics; explicit keyboard cycling and focus restoration are verified.
 
 ## GitHub activity
+
+The calendar is off the homepage while refreshes are stale. Keep the GitHub profile links.
 
 `.github/workflows/github-activity.yml` runs `scripts/update_github_activity.py` daily
 with the default `GITHUB_TOKEN`, commits `assets/data/github-activity.json` when the
@@ -73,8 +75,7 @@ visuals. Do not add per-section scroll reveals. Meaningful content is static.
 
 Check phone widths down to 320px and desktop widths for horizontal overflow.
 Verify the mobile menu (open, link close, Escape with focus return), photo dialogs
-(arrows, swipe, focus trapping and restoration), the activity calendar (renders, opens
-scrolled to the latest week on phones), legacy URLs, reduced motion, ribbon
+(arrows, swipe, focus trapping and restoration), the MedShift disclosure, legacy URLs, reduced motion, ribbon
 suspension, and missing asset requests. Audit the homepage, gallery, and an open
 dialog with axe; visually inspect screenshots with lazy-loaded photos
 fully loaded before delivery. Keep runtime dependencies at zero.

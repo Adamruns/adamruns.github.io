@@ -8,9 +8,7 @@ main {
   isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 260px;
-  grid-template-areas:
-    "copy portrait"
-    "facts facts";
+  grid-template-areas: "copy portrait";
   align-items: center;
   gap: 56px 72px;
   width: min(100% - 2 * var(--gutter), var(--max));
@@ -68,7 +66,7 @@ main {
   line-height: 0.95;
 }
 .intro-role {
-  max-width: 24ch;
+  max-width: 38ch;
   margin-top: 20px;
   color: var(--text);
   font-size: clamp(21px, 2.2vw, 26px);
@@ -114,30 +112,6 @@ main {
 .intro-links a:hover {
   color: var(--accent);
   text-decoration-color: currentColor;
-}
-.intro-facts {
-  grid-area: facts;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 0;
-  border-top: 1px solid var(--line);
-  animation: rise 0.9s 0.34s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-.intro-facts > div {
-  padding: 20px 24px 0;
-  border-left: 1px solid var(--line);
-}
-.intro-facts > div:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-.intro-facts dt {
-  color: var(--muted);
-  font-size: 13px;
-}
-.intro-facts dd {
-  margin: 4px 0 0;
-  font-weight: 600;
 }
 
 .resume-section {
@@ -261,6 +235,21 @@ main {
   max-width: 68ch;
   margin-top: 14px;
   color: var(--soft);
+}
+
+.medshift-details {
+  margin-top: 12px;
+}
+.medshift-details summary {
+  width: fit-content;
+  padding-block: 10px;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+.medshift-details summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .ledger {
@@ -478,6 +467,30 @@ main {
   margin: 0;
 }
 
+.project-work {
+  margin: 32px 0 0;
+}
+.project-work > div {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px 24px;
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+}
+.project-work dt {
+  font-weight: 600;
+}
+.project-work dt a {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+.project-work dd {
+  margin: 0;
+  color: var(--soft);
+}
+
 .projects {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -600,8 +613,7 @@ main {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "portrait"
-      "copy"
-      "facts";
+      "copy";
     gap: 28px;
     padding-block: 36px 48px;
   }
@@ -645,22 +657,6 @@ main {
     padding: 14px 14px 16px;
     border-radius: 16px;
   }
-  .intro-facts {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .intro-facts > div,
-  .intro-facts > div:first-child {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 14px 0;
-    border-left: 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .intro-facts dd {
-    margin: 0;
-    text-align: right;
-  }
   .resume-section {
     padding-block: 48px;
   }
@@ -688,6 +684,7 @@ main {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
+  .project-work > div,
   .skills > div {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -730,14 +727,6 @@ main {
   }
   .intro-role {
     font-size: 19px;
-  }
-  .intro-facts > div,
-  .intro-facts > div:first-child {
-    flex-direction: column;
-    gap: 2px;
-  }
-  .intro-facts dd {
-    text-align: left;
   }
   .ledger dd {
     font-size: 17px;
