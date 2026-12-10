@@ -46,9 +46,9 @@ the calendar if the total drops by half, which signals that setting was turned o
 
 - Maintain a confident, conversational first-person voice. Use supported achievements,
   not invented metrics or claims of sole ownership when the source describes team work.
-- Featured projects are Samba (private repo, no code link; screenshots come from its
-  Expo web build) and Egg My House (gmceggmyhouse.com, captured in its open-orders
-  state). The research experiments were removed at Adam's request.
+- The homepage features iROAR Premium, Adam’s Chrome extension for Clemson students.
+  The tour lives at `/iroarpremium/` on a separate GitHub Pages project. The homepage
+  links to the tour, Chrome Web Store listing, and public repository.
 - `assets/adam_smith_resume.tex` is the source of truth for experience copy. Site
   figures must match it. Funding and PR totals are July 2026 snapshots; funding totals
   include backfilled records, as the homepage ledger note says. Do not imply revenue.

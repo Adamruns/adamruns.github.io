@@ -26,8 +26,8 @@ alternatives are in ignored `docs/preview/`; they are not published.
   `scripts/update_github_activity.py` through `.github/workflows/github-activity.yml`.
   Requires "Include private contributions on my profile" on Adam's GitHub account.
 - `assets/js/ambient.js`: automatically animated ribbon canvas in the hero.
-- `assets/img/projects`: real project screenshots. Samba screens come from its Expo
-  web build; Egg My House was captured in its open-orders state.
+- `assets/img/projects/iroar-premium.webp`: the poster from the published iROAR
+  Premium tour, optimized for the homepage.
 - `assets/adam_smith_resume.pdf`: one-page résumé; source is the matching `.tex` file.
 - `assets/fonts`: self-hosted WOFF2 files and their OFL licenses.
 - `assets/img/optimized`: WebP photos. Original photographs are preserved.
