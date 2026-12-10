@@ -4,57 +4,67 @@
 \usepackage{lmodern,enumitem,titlesec,xcolor,hyperref}
 \definecolor{accent}{HTML}{3E582C}
 \definecolor{muted}{HTML}{505850}
-\hypersetup{colorlinks=true,urlcolor=accent,pdftitle={Adam Smith - Software Engineer},pdfauthor={Adam Smith}}
+\hypersetup{colorlinks=true,urlcolor=accent,pdftitle={Adam Smith - Senior Software Engineer},pdfauthor={Adam Smith}}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \titleformat{\section}{\small\bfseries\color{accent}}{}{0em}{}[\color{accent}\titlerule]
-\titlespacing*{\section}{0pt}{10pt}{5pt}
-\setlist[itemize]{leftmargin=1.2em,itemsep=2pt,topsep=3pt,parsep=0pt}
-\newcommand{\role}[4]{\vspace{5pt}\textbf{#1}\hfill{\small #2}\\\textit{#3}\hfill{\small\color{muted}#4}}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=2pt,parsep=0pt}
+\newcommand{\role}[4]{\vspace{4pt}\textbf{#1}\hfill{\small #2}\\\textit{#3}\hfill{\small\color{muted}#4}}
+\newcommand{\position}[2]{\textit{#1}\hfill{\small\color{muted}#2}}
 \begin{document}
 {\huge\bfseries Adam Smith}\hfill{\small Charlotte, NC}\\[4pt]
-{\small\color{accent} SOFTWARE ENGINEER \enspace / \enspace FINANCIAL SYSTEMS \enspace + \enspace APPLIED AI}\\[6pt]
+{\small\color{accent} SENIOR SOFTWARE ENGINEER \enspace / \enspace FINANCIAL SYSTEMS \enspace + \enspace APPLIED AI}\\[5pt]
 {\small \href{mailto:adamruns27@gmail.com}{adamruns27@gmail.com} \enspace$\cdot$\enspace
 \href{https://adamruns.com}{adamruns.com} \enspace$\cdot$\enspace
 \href{https://github.com/adamruns}{GitHub: adamruns} \enspace$\cdot$\enspace
-\href{https://www.linkedin.com/in/adam-robert-smith/}{LinkedIn}}\\[8pt]
-Full-stack engineer who owns production workflows from API design to financial reconciliation. Builds reliable integrations and shared AI development tools; completed an M.S. in Computer Science with a 4.0 while working full-time.
+\href{https://www.linkedin.com/in/adam-robert-smith/}{LinkedIn}}
 \section*{EXPERIENCE}
-\role{MedShift}{January 2025 - Present}{Software Engineer II (promoted February 2026)}{Charlotte, NC}
+\role{MedShift}{Charlotte, NC}{Senior Software Engineer}{December 2026 -- Present}
 \begin{itemize}
-\item Built and own the Buy Side disbursement workflow, recording \textbf{\$119.6M across 1,087 funded applications} as of July 2026, including historical backfills. Replaced manual finance work with automated processing and reconciliation.
-\item Authored the \textbf{QuickBooks Online integration}, accounting for \textbf{\$31.0M in posted invoices} by July 2026; built financial API integrations and document-collection workflows for asset sales.
-\item Standardized AI-assisted development with repository-level architecture and test conventions, reusable pre-PR checks, MCP integrations, and an AI PR-review pipeline with human decision-making.
-\item Shipped \textbf{1,000+ merged PRs} by July 2026; contributed across \textbf{18 repositories} and reviewed \textbf{1,572 peer PRs} in the January 2025 - July 2026 reporting period.
-\item Diagnosed and fixed a lending-pricing defect by reconstructing affected payment schedules and validating calculations against recorded payments.
+\item Own payments and loan servicing from the data model and API through the tools the operations team uses.
+\item One of three leads for the company-wide Claude rollout. Work with finance and lending staff to automate recurring tasks, including connecting QuickBooks and Metabase for self-service reporting.
+\item Lead technical planning for the AI cloud architecture, write design documents, and break the work into tickets.
 \end{itemize}
-{\small\textit{Previously Software Engineer I, January 2025 - February 2026}}
+\position{Software Engineer II}{February 2026 -- December 2026}
 \begin{itemize}
-\item Delivered lending features across Django/DRF, Vue, and TypeScript; resolved production defects and N+1 query issues to improve API performance and platform reliability.
+\item Built and own the Buy Side disbursement workflow. As of July 2026 it recorded \textbf{\$119.6M across 1,087 funded applications}, including historical backfills, and automated finance processing and reconciliation.
+\item Built the QuickBooks Online integration (\textbf{\$31.0M in posted invoices} by July 2026) and financial API integrations that automated document collection for multi-million-dollar asset sales, saving hundreds of hours annually.
+\item Built the amortization engine, prepayment discount schedules, Recur360 payment obligation endpoints, and Stripe payment flows. Fixed a pricing defect by checking reconstructed schedules against recorded payments.
+\item Led the team's adoption of Claude Code with shared architecture and test conventions, pre-PR checks, MCP integrations, and AI-assisted code review with human sign-off.
 \end{itemize}
-\role{Prisma Health / Clemson Senior Capstone}{August - December 2024}{Senior Capstone Researcher}{Clemson, SC}
+\position{Software Engineer I}{January 2025 -- February 2026}
 \begin{itemize}
-\item Designed a REST API and synthetic healthcare datasets for Power BI nurse-workload dashboards, integrating the NASA Task Load Index; contributed to a React-based capstone website.
+\item Shipped lending features and internal tools in Django/DRF, Vue, and TypeScript. Fixed production defects and N+1 queries. Negotiated a corporate DoorDash program that saved over \$10,000 annually.
 \end{itemize}
-\role{ScopeStack}{June - September 2023}{Software Engineer (Contract)}{Remote}
+{\small Across my MedShift roles through July 2026: \textbf{1,000+ merged PRs}, contributions to \textbf{18 repositories}, and \textbf{1,572 peer PRs reviewed} since January 2025.}\par
+\role{Prisma Health / Clemson University}{Clemson, SC}{Senior Capstone Researcher}{August -- December 2024}
 \begin{itemize}
-\item Resolved \textbf{50+ issues} in a Ruby on Rails SaaS platform; built interactive pricing calculators and onboarding documentation.
+\item Built Python/Faker datasets and a REST API for Power BI nurse-workload dashboards using the NASA Task Load Index. Worked with human factors and psychology researchers and helped deploy the React capstone site.
 \end{itemize}
-\role{Fortis}{June 2022 - January 2023}{Software Engineer (Intern)}{Greenville, SC}
+\role{ScopeStack}{Greenville, SC (remote)}{Software Engineer Intern (contract)}{June -- September 2023}
 \begin{itemize}
-\item Pair-programmed Rails/JavaScript infrastructure upgrades and dependency replacements; joined client architecture and requirements discussions.
+\item Resolved \textbf{50+ issues} in Rails software for IT scoping, pricing, and proposals. Built pricing calculators and wrote onboarding guides.
 \end{itemize}
-\role{BoltAffect}{September 2020 - December 2021}{Software Engineer}{Taylors, SC}
+\role{Fortis}{Greenville, SC (hybrid)}{Software Engineer Intern}{June 2022 -- January 2023}
 \begin{itemize}
-\item Shipped a React Native app to both App Stores and built a barcode-driven warehouse tracking system on Linux.
+\item Pair-programmed Rails and JavaScript upgrades, replaced deprecated dependencies, and discussed architecture and business requirements with clients.
+\end{itemize}
+\role{BoltAffect}{Taylors, SC}{Junior Software Engineer (part-time)}{May -- December 2021}
+\begin{itemize}
+\item Shipped a React Native/Expo app to iOS and Android stores and built a barcode-based Linux warehouse system for a catalytic converter processor.
+\end{itemize}
+\position{Software Developer Intern}{September 2020 -- May 2021}
+\begin{itemize}
+\item Built a CRUD web app as a high school apprentice, deployed it on Heroku, and presented it to community judges.
 \end{itemize}
 \section*{EDUCATION}
 \textbf{Clemson University} \hfill \textbf{4.0 GPA}\\
-M.S. Computer Science, Artificial Intelligence \& Machine Learning \hfill May 2026\\
+M.S. Computer Science, Artificial Intelligence \& Machine Learning (while working full-time) \hfill May 2026\\
 B.S. Computer Science, Palmetto Fellows Scholar \hfill December 2024
 \section*{TECHNICAL SKILLS}
-\textbf{Core:} Python, TypeScript, JavaScript, SQL, Ruby; Django, DRF, Vue, React Native, Rails\\
+\textbf{Core:} Python, TypeScript, JavaScript, SQL, Ruby, Django REST Framework, Vue, React Native, Rails\\
 \textbf{Infrastructure:} PostgreSQL, Redis, Celery, Docker, Linux, AWS, Git\\
-\textbf{Integrations \& AI:} QuickBooks Online, DocuSign, Auth0, WorkOS, Equifax, Middesk, MCP, Claude Code, Codex
+\textbf{Integrations \& AI:} QuickBooks Online, Recur360, Stripe, DocuSign, Auth0, WorkOS, Equifax, Middesk, MCP
 \end{document}
