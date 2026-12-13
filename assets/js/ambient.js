@@ -14,63 +14,56 @@ function initAfterglow() {
   let visible = true,
     scroll = 0,
     clock = 0;
-  const x = 0.15,
-    y = -0.15,
-    breadth = 1.3,
-    frequency = 2;
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   function draw() {
     if (!width || !height) return;
     ctx.clearRect(0, 0, width, height);
-    const scale = Math.min(width * 0.36, height * 0.43),
-      cx = width * 0.53,
-      cy = height * 0.51;
-    const rotation = -0.55 + x * 0.18 + scroll * 0.12;
-    const rows = width < 500 ? 32 : 42,
-      columns = width < 500 ? 76 : 94;
+    // The canvas is three portrait diameters wide. Work in portrait radii.
+    const radius = width / 6;
+    const rows = radius < 100 ? 32 : 42;
+    const columns = radius < 100 ? 96 : 128;
+    const rotation = -0.31 + 0.05 * Math.sin(clock * 0.32) + scroll * 0.09;
     ctx.save();
-    ctx.translate(cx, cy);
+    ctx.translate(width / 2, height / 2);
     ctx.rotate(rotation);
-    const gradient = ctx.createLinearGradient(-scale, -scale, scale, scale);
-    gradient.addColorStop(0, "#535ee0");
-    gradient.addColorStop(0.4, "#80c9ff");
-    gradient.addColorStop(0.68, "#bfafff");
-    gradient.addColorStop(1, "#255cf1");
+    const gradient = ctx.createLinearGradient(-2.5 * radius, 0, 2.5 * radius, 0);
+    gradient.addColorStop(0, "#4256ff");
+    gradient.addColorStop(0.26, "#6fdcff");
+    gradient.addColorStop(0.52, "#a8bcff");
+    gradient.addColorStop(0.76, "#daacff");
+    gradient.addColorStop(1, "#755bff");
+    ctx.strokeStyle = gradient;
+    ctx.lineWidth = radius < 100 ? 0.85 : 1.1;
+    // Hide the far side of the loop behind the photo. The near side
+    // sweeps across its lower rim, leaving the face clear.
+    ctx.beginPath();
+    ctx.rect(-width, -height, 2 * width, 2 * height);
+    ctx.moveTo(-radius, 0);
+    ctx.arc(0, 0, radius, Math.PI, tau);
+    ctx.clip("evenodd");
     for (let row = 0; row < rows; row++) {
-      const v = row / (rows - 1),
-        phase = v * tau;
-      ctx.strokeStyle = gradient;
-      ctx.globalAlpha = 0.22 + 0.56 * Math.sin(v * Math.PI);
-      ctx.lineWidth = width < 500 ? 0.8 : 1.2;
+      const v = row / rows;
+      const phase = v * tau;
+      ctx.globalAlpha = 0.24 + 0.5 * Math.sin(v * Math.PI);
       ctx.beginPath();
       for (let i = 0; i <= columns; i++) {
         const u = (i / columns) * tau;
-        const wave = Math.sin(u * frequency + clock * 0.45 + phase) * 0.14;
-        const r = 0.7 + 0.22 * Math.cos(phase) + wave;
-        const px = Math.cos(u) * r * scale * breadth;
-        const py =
-          Math.sin(u) * scale * (0.62 + 0.32 * Math.sin(phase)) +
-          Math.sin(u * 2 + clock * 0.35) * scale * 0.16 +
-          y * scale * 0.2;
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
+        const wave = Math.sin(u * 2 + clock * 0.45 + phase) * 0.18;
+        const r = 2.04 + 0.46 * Math.cos(phase) + wave;
+        const x = Math.cos(u) * r;
+        const y =
+          Math.sin(u) * (1 + 0.23 * Math.sin(phase + u * 2 + clock * 0.4)) +
+          Math.sin(u * 2 + clock * 0.35) * 0.12;
+        ctx.lineTo(x * radius, y * radius);
       }
-      if (row % 8 === 0) {
-        ctx.shadowBlur = 12;
-        ctx.shadowColor = "#719aff";
-      } else ctx.shadowBlur = 0;
+      ctx.shadowBlur = row % 8 === 0 ? 10 : 0;
+      ctx.shadowColor = "#719aff";
       ctx.stroke();
     }
     ctx.restore();
-    ctx.shadowBlur = 0;
-    ctx.globalAlpha = 1;
   }
   function allowed() {
-    return (
-      visible &&
-      !document.hidden &&
-      !document.body.classList.contains("modal-open")
-    );
+    return visible && !document.hidden;
   }
   function tick(now) {
     frame = 0;
@@ -128,9 +121,8 @@ function initAfterglow() {
   new IntersectionObserver((entries) => {
     visible = entries[0].isIntersecting;
     sync();
-  }).observe(intro);
+  }).observe(canvas);
   document.addEventListener("visibilitychange", sync);
-  window.addEventListener("modalchange", sync);
   resize();
   sync();
 }

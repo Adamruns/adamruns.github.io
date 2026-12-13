@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b1120" />
+    <meta name="theme-color" content="#090e1c" />
     <title>Photos — Adam Smith</title>
     <meta name="description" content="Photographs by Adam Smith." />
     <link rel="canonical" href="https://adamruns.com/photography.html" />
@@ -25,33 +25,39 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="assets/css/style.css?v=13" />
+    <link rel="stylesheet" href="assets/css/style.css?v=16" />
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <script src="assets/js/main.js?v=13" defer></script>
+    <script src="assets/js/main.js?v=16" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <a class="wordmark" href="index.html" aria-label="Adam Smith, home"
-        >adam<span class="logo-star" aria-hidden="true">✳</span></a
+        >adam<svg class="logo-star" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5" />
+        </svg></a
       >
       <nav id="site-nav" class="site-nav" aria-label="Main navigation">
         <a href="index.html#experience">Experience</a>
         <a href="index.html#projects">Projects</a>
+        <a href="index.html#agents">AI agents</a>
         <a href="index.html#contact">Contact</a>
       </nav>
-      <a class="button header-resume" href="assets/adam_smith_resume.pdf"
-        >Résumé</a
+      <a class="button header-resume" href="assets/adam_smith_resume.pdf" title="One-page résumé (PDF)"
+        >Résumé<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 19 19 5M6 5h13v13" />
+        </svg></a
       >
       <button
         class="menu-button"
         type="button"
         aria-expanded="false"
         aria-controls="site-nav"
+        aria-label="Menu"
       >
-        <span class="menu-icon" aria-hidden="true"></span>Menu
+        <span class="menu-icon" aria-hidden="true"></span>
       </button>
     </header>
     <main id="main" class="section-wrap">
@@ -65,8 +71,8 @@
             src="assets/img/optimized/img_8769.webp"
             alt="Pine cones and delicate spider webs in mountain fog"
             loading="lazy"
-            width="900"
-            height="1200"
+            width="1200"
+            height="901"
           />
         </button>
         <button class="photo-button" type="button" data-photo="1">
@@ -74,8 +80,8 @@
             src="assets/img/optimized/img_8172.webp"
             alt="Dried wildflowers glowing in warm afternoon light"
             loading="lazy"
-            width="900"
-            height="1200"
+            width="1200"
+            height="800"
           />
         </button>
         <button class="photo-button" type="button" data-photo="2">
@@ -83,17 +89,18 @@
             src="assets/img/optimized/img_8774.webp"
             alt="Friends taking a break on a foggy mountain hike"
             loading="lazy"
-            width="900"
-            height="1200"
+            width="1200"
+            height="901"
           />
         </button>
         <button class="photo-button" type="button" data-photo="3">
           <img
             src="assets/img/optimized/img_8420.webp"
             alt="A black and white cat looking toward the window"
+            style="object-position: 80% center"
             loading="lazy"
-            width="900"
-            height="1200"
+            width="1200"
+            height="800"
           />
         </button>
         <button class="photo-button" type="button" data-photo="4">
@@ -101,7 +108,7 @@
             src="assets/img/optimized/img_8166.webp"
             alt="Sunlight through winter trees along a mossy stone wall"
             loading="lazy"
-            width="900"
+            width="799"
             height="1200"
           />
         </button>
@@ -110,8 +117,8 @@
             src="assets/img/optimized/img_8433.webp"
             alt="A pothos plant silhouetted against a window"
             loading="lazy"
-            width="900"
-            height="1200"
+            width="1200"
+            height="800"
           />
         </button>
         <button class="photo-button" type="button" data-photo="6">
@@ -128,8 +135,8 @@
             src="assets/img/optimized/img_8424.webp"
             alt="Crepe myrtle bark beside a campus walkway"
             loading="lazy"
-            width="900"
-            height="1200"
+            width="1200"
+            height="800"
           />
         </button>
         <button class="photo-button" type="button" data-photo="8">
@@ -137,7 +144,7 @@
             src="assets/img/optimized/img_9575.webp"
             alt="A graduation portrait among flowers on campus"
             loading="lazy"
-            width="900"
+            width="901"
             height="1200"
           />
         </button>

@@ -135,9 +135,12 @@ function initMenu() {
     button.setAttribute("aria-expanded", String(open));
     header.toggleAttribute("data-menu-open", open);
   }
-  button.addEventListener("click", () =>
-    setOpen(button.getAttribute("aria-expanded") !== "true"),
-  );
+  button.addEventListener("click", (event) => {
+    const open = button.getAttribute("aria-expanded") !== "true";
+    setOpen(open);
+    // The links precede the menu button in the desktop tab order.
+    if (open && event.detail === 0) header.querySelector(".site-nav a").focus();
+  });
   header
     .querySelectorAll(".site-nav a")
     .forEach((link) => link.addEventListener("click", () => setOpen(false)));
@@ -147,9 +150,11 @@ function initMenu() {
     setOpen(false);
     button.focus();
   });
-  document.addEventListener("click", (event) => {
+  function closeOutside(event) {
     if (!header.contains(event.target)) setOpen(false);
-  });
+  }
+  document.addEventListener("click", closeOutside);
+  document.addEventListener("focusin", closeOutside);
   window
     .matchMedia("(min-width: 761px)")
     .addEventListener("change", () => setOpen(false));
@@ -247,7 +252,89 @@ function initActivity() {
     });
 }
 
+function initAgentFilm() {
+  const video = document.querySelector("[data-agent-film]");
+  const toggle = document.querySelector("[data-agent-film-toggle]");
+  if (!video || !toggle || !window.IntersectionObserver) return;
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let visible = false;
+  let paused = motion.matches;
+  function sync() {
+    if (visible && !paused && !document.hidden) video.play().catch(() => {});
+    else video.pause();
+  }
+  function label() {
+    toggle.textContent = video.paused ? "Play animation" : "Pause animation";
+  }
+  toggle.addEventListener("click", () => {
+    paused = !video.paused;
+    sync();
+  });
+  video.addEventListener("play", label);
+  video.addEventListener("pause", label);
+  motion.addEventListener("change", () => {
+    paused = motion.matches;
+    sync();
+  });
+  document.addEventListener("visibilitychange", sync);
+  new IntersectionObserver((entries) => {
+    visible = entries[0].isIntersecting;
+    sync();
+  }).observe(video);
+  toggle.hidden = false;
+  label();
+}
+
+function initPortrait() {
+  const button = document.querySelector(".portrait-button");
+  const caption = document.getElementById("portrait-caption");
+  if (!button || !caption) return;
+
+  function showCaption(open) {
+    button.setAttribute("aria-expanded", String(open));
+    caption.hidden = !open;
+  }
+
+  button.addEventListener("click", () => showCaption(caption.hidden));
+  document.addEventListener("click", (event) => {
+    if (!caption.hidden && !button.contains(event.target) && !caption.contains(event.target)) {
+      showCaption(false);
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !caption.hidden) {
+      showCaption(false);
+      button.focus();
+    }
+  });
+  button.addEventListener("blur", () => showCaption(false));
+  button.hidden = false;
+}
+
+function initStories() {
+  const choices = document.querySelector("#numbers .choices");
+  if (!choices) return;
+  const buttons = choices.querySelectorAll("button");
+
+  function select(active) {
+    for (const button of buttons) {
+      const story = document.getElementById(button.getAttribute("aria-controls"));
+      button.setAttribute("aria-pressed", String(button === active));
+      story.hidden = button !== active;
+    }
+  }
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => select(button));
+  }
+  select(buttons[0]);
+  choices.hidden = false;
+}
+
+initPortrait();
+initStories();
 initPhotos();
 initMenu();
 initActivity();
+initAgentFilm();
 if (typeof initAfterglow === "function") initAfterglow();

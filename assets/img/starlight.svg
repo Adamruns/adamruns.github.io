@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 285" fill="#d7eaff">
+  <defs>
+    <path id="spark" d="M0-9C1-1 1-1 7 0 1 1 1 1 0 9-1 1-1 1-7 0-1-1-1-1 0-9Z"/>
+    <radialGradient id="light">
+      <stop stop-color="#8dbbff" stop-opacity=".45"/>
+      <stop offset=".45" stop-color="#8dbbff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#8dbbff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="102" cy="66" r="12" fill="url(#light)"/>
+  <circle cx="355" cy="210" r="10" fill="url(#light)"/>
+  <use href="#spark" transform="translate(102 66)"/>
+  <use href="#spark" transform="translate(355 210) scale(.8)"/>
+  <use href="#spark" transform="translate(400 45) scale(.48)"/>
+  <use href="#spark" transform="translate(75 247) scale(.5)"/>
+  <g opacity=".8">
+    <circle cx="69" cy="95" r="1"/>
+    <circle cx="166" cy="47" r="1.2"/>
+    <circle cx="319" cy="243" r="1"/>
+    <circle cx="378" cy="181" r="1.2"/>
+    <circle cx="43" cy="154" r=".8"/>
+    <circle cx="120" cy="229" r=".9"/>
+    <circle cx="316" cy="28" r="1"/>
+    <circle cx="269" cy="230" r="1.3"/>
+  </g>
+  <path stroke="#aac6ff" stroke-linecap="round" stroke-width="1.5" opacity=".54"
+    d="M44 71h0m80-43h0m13 45h0m31-44h0m39 15h0m24-23h0m67 29h0m44-12h0m32 23h0m32 13h0M98 45h0M34 120h0m78-17h0m18 31h0M50 243h0m43-18h0m15 38h0m54-15h0m60-7h0m21 25h0m59-43h0m47 17h0m52-22h0m-8-23h0m-46-25h0m66-15h0M295 252h0M391 236h0"/>
+</svg>

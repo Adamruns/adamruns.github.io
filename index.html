@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b1120" />
+    <meta name="theme-color" content="#090e1c" />
     <title>Adam Smith, Senior Software Engineer</title>
     <meta
       name="description"
@@ -42,13 +42,13 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="assets/css/style.css?v=13" />
-    <link rel="stylesheet" href="assets/css/afterglow.css?v=13" />
+    <link rel="stylesheet" href="assets/css/style.css?v=16" />
+    <link rel="stylesheet" href="assets/css/afterglow.css?v=16" />
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <script src="assets/js/ambient.js?v=13" defer></script>
-    <script src="assets/js/main.js?v=13" defer></script>
+    <script src="assets/js/ambient.js?v=16" defer></script>
+    <script src="assets/js/main.js?v=16" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -76,61 +76,218 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <a class="wordmark" href="index.html" aria-label="Adam Smith, home"
-        >adam<span class="logo-star" aria-hidden="true">✳</span></a
+        >adam<svg class="logo-star" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5" />
+        </svg></a
       >
       <nav id="site-nav" class="site-nav" aria-label="Main navigation">
         <a href="index.html#experience">Experience</a>
         <a href="index.html#projects">Projects</a>
+        <a href="index.html#agents">AI agents</a>
         <a href="index.html#contact">Contact</a>
       </nav>
-      <a class="button header-resume" href="assets/adam_smith_resume.pdf"
-        >Résumé</a
+      <a class="button header-resume" href="assets/adam_smith_resume.pdf" title="One-page résumé (PDF)"
+        >Résumé<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 19 19 5M6 5h13v13" />
+        </svg></a
       >
       <button
         class="menu-button"
         type="button"
         aria-expanded="false"
         aria-controls="site-nav"
+        aria-label="Menu"
       >
-        <span class="menu-icon" aria-hidden="true"></span>Menu
+        <span class="menu-icon" aria-hidden="true"></span>
       </button>
     </header>
 
     <main id="main">
       <section id="about" class="intro" aria-labelledby="intro-title">
-        <canvas id="afterglow-canvas" aria-hidden="true"></canvas>
-        <img
-          class="intro-portrait"
-          src="assets/img/optimized/balloon-portrait.webp"
-          width="512"
-          height="512"
-          alt="Adam Smith smiling during a hot-air balloon ride"
-          fetchpriority="high"
-        />
+        <div class="intro-art">
+          <img
+            class="intro-portrait"
+            src="assets/img/optimized/balloon-portrait.webp"
+            width="512"
+            height="512"
+            alt="Adam Smith smiling during a hot-air balloon ride"
+            fetchpriority="high"
+          />
+          <canvas id="afterglow-canvas" aria-hidden="true"></canvas>
+          <button
+            class="portrait-button"
+            type="button"
+            aria-label="Where was this photo taken?"
+            aria-controls="portrait-caption"
+            aria-expanded="false"
+            hidden
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="2.75" />
+            </svg>
+          </button>
+          <p class="portrait-caption" id="portrait-caption" hidden>
+            Somewhere above Kenya, in a hot air balloon.
+          </p>
+        </div>
         <div class="intro-copy">
           <h1 id="intro-title">Adam Smith</h1>
-          <p class="intro-role">
-            Senior Software Engineer at MedShift · Charlotte, NC
+          <p class="intro-role">Senior Software Engineer</p>
+          <p class="intro-meta">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="7" width="20" height="14" rx="2" />
+              <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0M12 13v3" />
+            </svg>
+            MedShift since Jan ’25
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="2.75" />
+            </svg>
+            Charlotte, NC
           </p>
           <p class="intro-summary">
-            I use Claude Code and OpenAI Codex to write software, test changes,
-            and review pull requests. At MedShift, I build the tools our operations
-            team uses to pay out loans and track repayments. I also help lead
-            our Claude rollout for the finance and lending teams.
+            I build the tools our team uses to pay out loans and track
+            repayments. I use Claude Code and OpenAI Codex to write, test,
+            and review code.
           </p>
           <div class="intro-actions">
-            <a
-              class="button button-accent"
-              href="assets/adam_smith_resume.pdf"
-              >View résumé</a
-            >
-            <a class="button" href="mailto:adamruns27@gmail.com">Email me</a>
+            <a class="button button-accent" href="assets/adam_smith_resume.pdf">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 12h8M8 16h6" />
+              </svg>
+              View résumé
+            </a>
+            <a class="button" href="mailto:adamruns27@gmail.com">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="3" />
+                <path d="m3 6 9 7 9-7" />
+              </svg>
+              Email me
+            </a>
           </div>
           <ul class="intro-links" aria-label="Profiles">
             <li><a href="https://www.linkedin.com/in/adam-robert-smith/">LinkedIn</a></li>
             <li><a href="https://github.com/adamruns">GitHub</a></li>
             <li><a href="https://x.com/tokensmax">X</a></li>
           </ul>
+        </div>
+      </section>
+
+      <section class="resume-section" id="numbers" aria-labelledby="numbers-title">
+        <div class="section-rail">
+          <h2 id="numbers-title">Pick a number</h2>
+          <p>Each one tells a story.</p>
+        </div>
+        <div class="stories">
+          <div class="choices" role="group" aria-label="Choose a story" hidden>
+            <button type="button" aria-controls="career-story" aria-pressed="true">
+              <strong>2</strong> <span>promotions in under two years</span>
+            </button>
+            <button type="button" aria-controls="github-story" aria-pressed="false">
+              <strong>3,647</strong> <span>GitHub contributions in a year</span>
+            </button>
+            <button type="button" aria-controls="loans-story" aria-pressed="false">
+              <strong>$119.6M</strong> <span>in recorded disbursements</span>
+            </button>
+            <button type="button" aria-controls="clemson-story" aria-pressed="false">
+              <strong>26</strong> <span>semesters of grade history</span>
+            </button>
+          </div>
+          <div class="stories-body" aria-live="polite" aria-atomic="true">
+            <article id="career-story">
+              <h3>Two promotions and a master’s</h3>
+              <p>
+                I joined MedShift a month after college. In under two years,
+                I went from Engineer I to Senior and earned my master’s in
+                computer science at Clemson while working full-time.
+              </p>
+              <ol class="milestones" aria-label="Milestones">
+                <li><time datetime="2025-01">Jan ’25</time><span>Engineer I</span></li>
+                <li><time datetime="2026-02">Feb ’26</time><span>Engineer II</span></li>
+                <li><time datetime="2026-05">May ’26</time><span>M.S.</span></li>
+                <li><time datetime="2026-12">Dec ’26</time><span>Senior</span></li>
+              </ol>
+            </article>
+            <article id="github-story">
+              <h3>A year on GitHub</h3>
+              <p>
+                I opened <b>1,230 pull requests</b> and submitted <b>1,124 reviews</b>.
+                GitHub counted <b>3,647 contributions</b> across my work and
+                personal projects.
+              </p>
+              <p class="date-range">Dec 13, 2025 – Dec 12, 2026</p>
+              <dl class="github-stats">
+                <div><dt>Active days</dt><dd>250</dd></div>
+                <div><dt>Commits</dt><dd>1,271</dd></div>
+                <div><dt>Repositories</dt><dd>39</dd></div>
+              </dl>
+              <a class="text-link" href="https://github.com/adamruns">My GitHub profile ↗</a>
+            </article>
+            <article id="loans-story">
+              <h3>What happens after a loan is approved?</h3>
+              <p>
+                I built the workflow our finance team uses to pay out loans
+                and reconcile payments. By July 2026, it had recorded
+                <b>$119.6 million</b> in disbursements across
+                <b>1,087 funded applications</b>.
+              </p>
+              <p class="note">
+                That total includes historical payments added at launch.
+                Disbursements are money paid out and don’t represent revenue.
+              </p>
+              <a class="text-link" href="#experience">My work at MedShift ↓</a>
+            </article>
+            <article id="clemson-story">
+              <h3>Which professor should I take?</h3>
+              <p>
+                I built iROAR Premium so Clemson students can compare
+                instructors while choosing classes. It puts ratings and
+                <b>26 semesters</b> of published grade history right beside
+                the course listings.
+              </p>
+              <figure>
+                <svg viewBox="0 0 300 64" width="300" height="64" role="img" aria-label="Grade distribution records bundled per semester, from 2,570 in fall 2013 to 3,131 in spring 2026">
+                  <defs>
+                    <linearGradient id="hue" gradientUnits="userSpaceOnUse" x1="0" x2="300">
+                      <stop stop-color="#73dbff" />
+                      <stop offset="1" stop-color="#d2aeff" />
+                    </linearGradient>
+                  </defs>
+                  <g fill="url(#hue)">
+                    <rect x="2.0" width="7.5" y="23.77" height="40.23" rx="2"><title>Fall 2013 · 2,570 records</title></rect>
+                    <rect x="13.5" width="7.5" y="28.16" height="35.84" rx="2"><title>Spring 2014 · 2,290 records</title></rect>
+                    <rect x="25.0" width="7.5" y="16.32" height="47.68" rx="2"><title>Fall 2014 · 3,046 records</title></rect>
+                    <rect x="36.5" width="7.5" y="27.76" height="36.24" rx="2"><title>Spring 2015 · 2,315 records</title></rect>
+                    <rect x="48.0" width="7.5" y="21.72" height="42.28" rx="2"><title>Fall 2015 · 2,701 records</title></rect>
+                    <rect x="59.5" width="7.5" y="26.26" height="37.74" rx="2"><title>Spring 2016 · 2,411 records</title></rect>
+                    <rect x="71.0" width="7.5" y="20.44" height="43.56" rx="2"><title>Fall 2016 · 2,783 records</title></rect>
+                    <rect x="82.5" width="7.5" y="24.95" height="39.05" rx="2"><title>Spring 2017 · 2,495 records</title></rect>
+                    <rect x="94.0" width="7.5" y="19.92" height="44.08" rx="2"><title>Fall 2017 · 2,816 records</title></rect>
+                    <rect x="105.5" width="7.5" y="24.60" height="39.4" rx="2"><title>Spring 2018 · 2,517 records</title></rect>
+                    <rect x="117.0" width="7.5" y="24.20" height="39.8" rx="2"><title>Fall 2018 · 2,543 records</title></rect>
+                    <rect x="128.5" width="7.5" y="17.82" height="46.18" rx="2"><title>Spring 2019 · 2,950 records</title></rect>
+                    <rect x="140.0" width="7.5" y="18.69" height="45.31" rx="2"><title>Fall 2019 · 2,895 records</title></rect>
+                    <rect x="151.5" width="7.5" y="21.78" height="42.22" rx="2"><title>Spring 2020 · 2,697 records</title></rect>
+                    <rect x="163.0" width="7.5" y="16.74" height="47.26" rx="2"><title>Fall 2020 · 3,019 records</title></rect>
+                    <rect x="174.5" width="7.5" y="18.92" height="45.08" rx="2"><title>Spring 2021 · 2,880 records</title></rect>
+                    <rect x="186.0" width="7.5" y="14.24" height="49.76" rx="2"><title>Fall 2021 · 3,179 records</title></rect>
+                    <rect x="197.5" width="7.5" y="18.83" height="45.17" rx="2"><title>Spring 2022 · 2,886 records</title></rect>
+                    <rect x="209.0" width="7.5" y="2.00" height="62.0" rx="2"><title>Fall 2022 · 3,961 records</title></rect>
+                    <rect x="220.5" width="7.5" y="18.44" height="45.56" rx="2"><title>Spring 2023 · 2,911 records</title></rect>
+                    <rect x="232.0" width="7.5" y="11.99" height="52.01" rx="2"><title>Fall 2023 · 3,323 records</title></rect>
+                    <rect x="243.5" width="7.5" y="17.14" height="46.86" rx="2"><title>Spring 2024 · 2,994 records</title></rect>
+                    <rect x="255.0" width="7.5" y="10.84" height="53.16" rx="2"><title>Fall 2024 · 3,396 records</title></rect>
+                    <rect x="266.5" width="7.5" y="15.71" height="48.29" rx="2"><title>Spring 2025 · 3,085 records</title></rect>
+                    <rect x="278.0" width="7.5" y="11.38" height="52.62" rx="2"><title>Fall 2025 · 3,362 records</title></rect>
+                    <rect x="289.5" width="7.5" y="14.99" height="49.01" rx="2"><title>Spring 2026 · 3,131 records</title></rect>
+                  </g>
+                </svg>
+                <figcaption><span>Fall 2013</span><span>Records per term</span><span>Spring 2026</span></figcaption>
+              </figure>
+              <a class="text-link" href="https://adamruns.com/iroarpremium/">Watch the 48-second tour ↗</a>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -141,16 +298,19 @@
       >
         <div class="section-rail">
           <h2 id="experience-title">Experience</h2>
-          <a class="text-link" href="assets/adam_smith_resume.pdf"
-            >One-page résumé (PDF)</a
-          >
         </div>
         <ol class="roles">
           <li class="role role-featured">
             <div class="role-header">
               <h3>MedShift</h3>
-              <p class="role-meta">Charlotte, NC · On-site</p>
+              <p class="tenure"><time datetime="2025-01">Jan 2025</time> – Present</p>
             </div>
+            <p class="role-meta">Charlotte, NC · On-site</p>
+            <p class="role-summary velocity">
+              I build payment and loan servicing tools for Velocity Lending.
+              MedShift reports <a href="https://velocity.medshift.com/">about 1,000 active users</a>
+              across the broader Velocity platform.
+            </p>
             <ol class="title-history" aria-label="Titles at MedShift">
               <li>
                 <span>Senior Software Engineer</span>
@@ -257,84 +417,88 @@
             </details>
           </li>
           <li class="role">
-            <div class="role-header">
-              <h3>Prisma Health and Clemson</h3>
+            <details class="earlier-role">
+              <summary>
+                <span class="company">Prisma Health and Clemson</span>
+                <span class="role-title">Senior Capstone Researcher</span>
+                <span class="role-dates">Aug – Dec 2024</span>
+              </summary>
               <p class="role-meta">Clemson, SC</p>
-            </div>
-            <p class="role-title">
-              <span>Senior Capstone Researcher</span>
-              <span class="role-dates">Aug – Dec 2024</span>
-            </p>
-            <p class="role-summary">
-              Clemson selected me for a capstone with Prisma Health and Clemson’s
-              human factors and industrial-organizational psychology teams. We
-              studied how to reduce nurse managers’ workload. I used Python and
-              Faker to generate realistic synthetic data and built the REST API
-              that fed it into Power BI dashboards using the NASA Task Load Index.
-              I also helped design, build, and deploy the capstone’s React site.
-            </p>
+              <p class="role-summary">
+                Clemson selected me for a capstone with Prisma Health and Clemson’s
+                human factors and industrial-organizational psychology teams. We
+                studied how to reduce nurse managers’ workload. I used Python and
+                Faker to generate realistic synthetic data and built the REST API
+                that fed it into Power BI dashboards using the NASA Task Load Index.
+                I also helped design, build, and deploy the capstone’s React site.
+              </p>
+            </details>
           </li>
           <li class="role">
-            <div class="role-header">
-              <h3>ScopeStack</h3>
+            <details class="earlier-role">
+              <summary>
+                <span class="company">ScopeStack</span>
+                <span class="role-title">Software Engineer Intern, contract</span>
+                <span class="role-dates">Jun – Sep 2023</span>
+              </summary>
               <p class="role-meta">Greenville, SC · Remote</p>
-            </div>
-            <p class="role-title">
-              <span>Software Engineer Intern, contract</span>
-              <span class="role-dates">Jun – Sep 2023</span>
-            </p>
-            <p class="role-summary">
-              I worked on a Ruby on Rails platform that IT teams use to scope,
-              price, and propose services. I resolved more than 50 issues,
-              including larger bug tickets, built interactive pricing
-              calculators, and wrote onboarding guides. Our small team met
-              daily on Zoom and in person each quarter to work through feedback
-              and unblock projects.
-            </p>
+              <p class="role-summary">
+                I worked on a Ruby on Rails platform that IT teams use to scope,
+                price, and propose services. I resolved more than 50 issues,
+                including larger bug tickets, built interactive pricing
+                calculators, and wrote onboarding guides. Our small team met
+                daily on Zoom and in person each quarter to work through feedback
+                and unblock projects.
+              </p>
+            </details>
           </li>
           <li class="role">
-            <div class="role-header">
-              <h3>Fortis</h3>
+            <details class="earlier-role">
+              <summary>
+                <span class="company">Fortis</span>
+                <span class="role-title">Software Engineer Intern</span>
+                <span class="role-dates">Jun 2022 – Jan 2023</span>
+              </summary>
               <p class="role-meta">Greenville, SC · Hybrid</p>
-            </div>
-            <p class="role-title">
-              <span>Software Engineer Intern</span>
-              <span class="role-dates">Jun 2022 – Jan 2023</span>
-            </p>
-            <p class="role-summary">
-              I paired with other engineers to upgrade Rails and JavaScript
-              infrastructure and replace deprecated dependencies. In client
-              meetings, we worked through how the software architecture
-              supported their business operations.
-            </p>
+              <p class="role-summary">
+                I paired with other engineers to upgrade Rails and JavaScript
+                infrastructure and replace deprecated dependencies. In client
+                meetings, we worked through how the software architecture
+                supported their business operations.
+              </p>
+            </details>
           </li>
           <li class="role">
-            <div class="role-header">
-              <h3>BoltAffect</h3>
+            <details class="earlier-role">
+              <summary>
+                <span class="company">BoltAffect</span>
+                <span class="role-title">Software Developer Intern to Junior Software Engineer</span>
+                <span class="role-dates">Sep 2020 – Dec 2021</span>
+              </summary>
               <p class="role-meta">Taylors, SC · On-site</p>
-            </div>
-            <ol class="title-history" aria-label="Titles at BoltAffect">
-              <li>
-                <span>Junior Software Engineer, part-time</span>
-                <span class="role-dates">May – Dec 2021</span>
-              </li>
-              <li>
-                <span>Software Developer Intern</span>
-                <span class="role-dates">Sep 2020 – May 2021</span>
-              </li>
-            </ol>
-            <p class="role-summary">
-              I started as a high school apprentice. I learned web development
-              by building a CRUD app, deploying it on Heroku, and presenting it
-              to a panel of community judges and a public audience.
-            </p>
-            <p class="role-summary">
-              BoltAffect hired me part-time after the internship. I built a React
-              Native and Expo app and published it on the Apple App Store and
-              Google Play. For a catalytic converter processor, I built warehouse
-              software that ran on Linux machines and tracked inventory with
-              barcode scanners.
-            </p>
+              <ol class="title-history" aria-label="Titles at BoltAffect">
+                <li>
+                  <span>Junior Software Engineer, part-time</span>
+                  <span class="role-dates">May – Dec 2021</span>
+                </li>
+                <li>
+                  <span>Software Developer Intern</span>
+                  <span class="role-dates">Sep 2020 – May 2021</span>
+                </li>
+              </ol>
+              <p class="role-summary">
+                I started coding around age 17. As an apprentice, I built a
+                web app, deployed it on Heroku, and presented it to a
+                panel of community judges.
+              </p>
+              <p class="role-summary">
+                BoltAffect hired me part-time after the internship. I built a React
+                Native and Expo app and published it on the Apple App Store and
+                Google Play. For a catalytic converter processor, I built warehouse
+                software that ran on Linux machines and tracked inventory with
+                barcode scanners.
+              </p>
+            </details>
           </li>
         </ol>
       </section>
@@ -358,7 +522,6 @@
                 src="assets/img/projects/iroar-premium.webp"
                 width="1280"
                 height="720"
-                style="aspect-ratio: auto"
                 alt="Watch the iROAR Premium tour of professor ratings, grade distributions, and the weekly schedule"
                 loading="lazy"
               />
@@ -371,7 +534,13 @@
                 each section in iROAR, so students can compare instructors and
                 see how their week fits together before registration.
               </p>
-              <a class="text-link" href="https://adamruns.com/iroarpremium/">Watch the 48-second tour</a>
+              <a class="text-link" href="https://adamruns.com/iroarpremium/">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="m10 8 6 4-6 4Z" fill="currentColor" />
+                </svg>
+                Watch the 48-second tour
+              </a>
               <ul class="intro-links" aria-label="iROAR Premium links">
                 <li><a href="https://chromewebstore.google.com/detail/iroar-premium/kfiijlenjablmbgdbbidepbljlbjjhpf">Chrome Web Store</a></li>
                 <li><a href="https://github.com/Adamruns/iroarpremium">GitHub</a></li>
@@ -398,12 +567,75 @@
             <div>
               <dt><a href="https://greermiddlecollege.org/">Greer Middle College</a></dt>
               <dd>
-                I help maintain the school’s WordPress site. I also built the
-                order form its track team used for an Easter fundraiser.
+                I help maintain the school’s WordPress site. For the track
+                team’s fundraiser, I built the form families used to order
+                an Easter egg delivery.
               </dd>
             </div>
           </dl>
         </div>
+      </section>
+
+      <section
+        id="agents"
+        class="resume-section"
+        aria-labelledby="agents-title"
+      >
+        <div class="section-rail">
+          <h2 id="agents-title">With AI agents</h2>
+          <p>
+            Thirty days of my Claude Code and Codex sessions, drawn with
+            Gource. Each dot is a session, and each branch is a file it read or
+            edited.
+          </p>
+        </div>
+        <figure class="agents">
+          <figcaption>
+            <dl class="agent-stats">
+              <div>
+                <dt>Tokens</dt>
+                <dd>8.0 billion</dd>
+              </div>
+              <div>
+                <dt>Sessions</dt>
+                <dd>276</dd>
+              </div>
+              <div>
+                <dt>Files</dt>
+                <dd>3,187</dd>
+              </div>
+            </dl>
+            <p>Most of those tokens are cached context the models re-read on every turn.</p>
+          </figcaption>
+          <video
+            data-agent-film
+            width="1280"
+            height="720"
+            poster="assets/video/agent-activity.webp"
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-label="AI agent sessions branching out across files over 30 days while a token counter climbs to 8,004,376,157"
+          >
+            <source src="assets/video/agent-activity.mp4" type="video/mp4" />
+          </video>
+          <div class="activity-footer">
+            <ul class="agents-legend" aria-label="Colors">
+              <li data-tool="claude">Claude Code</li>
+              <li data-tool="codex">Codex</li>
+            </ul>
+            <button
+              class="text-link"
+              type="button"
+              data-agent-film-toggle
+              hidden
+            >
+              Play animation
+            </button>
+          </div>
+          <p class="snapshot">Names hidden. Snapshot from Oct 23, 2026.</p>
+        </figure>
       </section>
 
       <section
@@ -478,12 +710,33 @@
         <div class="section-rail">
           <h2 id="outside-title">Outside work</h2>
         </div>
-        <div>
-          <p class="role-summary">
-            I’m into travel, investing, and finding a good deal. I also spend an
-            unreasonable amount of time using AI.
-          </p>
-          <a class="text-link" href="photography.html">My photography</a>
+        <div class="outside">
+          <div class="travel">
+            <p class="travel-total"><strong>5</strong> countries visited abroad</p>
+            <p>I’m into travel, photography, investing, and finding a good deal.</p>
+            <img
+              class="travel-map"
+              src="assets/img/travel.svg"
+              alt="I’ve visited Aruba, Mexico, Kenya, Brazil, and Argentina."
+              width="400"
+              height="222"
+              loading="lazy"
+            />
+            <p>I used to run cross-country competitively. The username stuck.</p>
+          </div>
+          <a class="photo-preview" href="photography.html">
+            <span class="prints">
+              <img src="assets/img/optimized/img_8172.webp" alt="" width="1200" height="800" loading="lazy" />
+              <img src="assets/img/optimized/img_8774.webp" alt="" width="1200" height="901" loading="lazy" />
+              <img src="assets/img/optimized/img_8420.webp" alt="" width="1200" height="800" loading="lazy" />
+            </span>
+            <span class="text-link">
+              My photography
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 12h18m-7-7 7 7-7 7" />
+              </svg>
+            </span>
+          </a>
         </div>
       </section>
 
