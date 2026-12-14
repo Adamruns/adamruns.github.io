@@ -41,13 +41,13 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="assets/css/style.css?v=18" />
-    <link rel="stylesheet" href="assets/css/afterglow.css?v=18" />
+    <link rel="stylesheet" href="assets/css/style.css?v=19" />
+    <link rel="stylesheet" href="assets/css/afterglow.css?v=19" />
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <script src="assets/js/ambient.js?v=18" defer></script>
-    <script src="assets/js/main.js?v=18" defer></script>
+    <script src="assets/js/ambient.js?v=19" defer></script>
+    <script src="assets/js/main.js?v=19" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -527,7 +527,7 @@
               </figcaption>
             </figure>
           </article>
-          <article class="site-project" id="smith-and-shin" aria-labelledby="smith-and-shin-title" data-split="26">
+          <article class="site-project" id="smith-and-shin" aria-labelledby="smith-and-shin-title" data-split="34">
             <div class="comparison-heading">
               <h3 id="smith-and-shin-title">Smith &amp; Shin CPAs</h3>
               <a class="text-link" href="https://smithandshin.com/">
@@ -537,28 +537,29 @@
                 </svg>
               </a>
             </div>
-            <p>
-              All three pages used to be identical. I built a new homepage,
-              service guide, and tax calendar on Cloudflare Pages.
-            </p>
+            <p>I rebuilt the firm’s fixed-width Yahoo site for phones and desktops.</p>
             <figure class="comparison">
               <div class="comparison-toolbar" hidden>
                 <div class="comparison-pages" role="group" aria-label="Smith &amp; Shin CPAs page">
-                  <button type="button" data-page="home" aria-pressed="true">Home<span>page</span></button>
+                  <button type="button" data-page="home" data-original="home-2011" aria-pressed="true">Home<span>page</span></button>
                   <button
                     type="button"
                     data-page="services"
+                    data-original="services-2013"
                     data-path="services"
+                    data-before="The 2013 Services page lists the firm’s offerings in a single column with a separate note about bookkeeping."
                     data-after="The new Services page gives each of the firm’s six services its own heading and description."
-                    data-note="I gave each of the firm’s six services a short description so clients can find the help they need."
+                    data-note="I turned the 2013 list into a guide that explains what each of the firm’s six services covers."
                     aria-pressed="false"
                   >Services</button>
                   <button
                     type="button"
                     data-page="tips"
+                    data-original="tips-2013"
                     data-path="tax_tips"
+                    data-before="The 2013 Tax Tips page says “Coming soon” under the heading."
                     data-after="The new Tax Tips page pairs each deadline with a description of who it applies to."
-                    data-note="I organized the filing deadlines by date, with a short explanation of who each one applies to."
+                    data-note="In 2013, Tax Tips just said “Coming soon.” I built a calendar that shows who needs to file and when."
                     aria-pressed="false"
                   >Tax Tips</button>
                 </div>
@@ -583,23 +584,23 @@
                   <picture class="comparison-before" hidden>
                     <source
                       media="(max-width: 600px)"
-                      srcset="assets/img/projects/smith-and-shin/home-phone-before.webp"
+                      srcset="assets/img/projects/smith-and-shin/home-2011-phone-before.webp"
                       width="390"
                       height="844"
                     />
                     <img
-                      src="assets/img/projects/smith-and-shin/home-desktop-before.webp"
+                      src="assets/img/projects/smith-and-shin/home-2011-desktop-before.webp"
                       width="1366"
                       height="832"
                       loading="lazy"
-                      alt="The original Smith &amp; Shin site with the office address over a photo of the building."
+                      alt="The 2011 Smith &amp; Shin homepage shows two partner portraits and long bios beside a narrow column of contact details."
                     />
                   </picture>
                 </div>
               </div>
               <figcaption aria-live="polite">
-                I kept the original office photo and added buttons to explore
-                services or contact the Taylors office.
+                The 2011 homepage led with partner bios. I added buttons so
+                clients can explore services or contact the firm in one tap.
               </figcaption>
             </figure>
           </article>

@@ -515,9 +515,7 @@ function initComparison(root) {
       for (const option of pages) {
         option.setAttribute("aria-pressed", String(option === button));
       }
-      // Smith & Shin originally served the same content at all three URLs.
-      const original = view.before ? view : home;
-      showImage(before, original.page, "before", original.before);
+      showImage(before, button.dataset.original ?? view.page, "before", view.before);
       showImage(after, view.page, "after", view.after);
       live.href = site + view.path;
       caption.textContent = view.note;
