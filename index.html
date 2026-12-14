@@ -26,7 +26,6 @@
       content="Adam Smith, senior software engineer in Charlotte"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:creator" content="@tokensmax" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link
       rel="preload"
@@ -42,13 +41,13 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="assets/css/style.css?v=16" />
-    <link rel="stylesheet" href="assets/css/afterglow.css?v=16" />
+    <link rel="stylesheet" href="assets/css/style.css?v=17" />
+    <link rel="stylesheet" href="assets/css/afterglow.css?v=17" />
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <script src="assets/js/ambient.js?v=16" defer></script>
-    <script src="assets/js/main.js?v=16" defer></script>
+    <script src="assets/js/ambient.js?v=17" defer></script>
+    <script src="assets/js/main.js?v=17" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -66,8 +65,7 @@
         },
         "sameAs": [
           "https://github.com/adamruns",
-          "https://www.linkedin.com/in/adam-robert-smith/",
-          "https://x.com/tokensmax"
+          "https://www.linkedin.com/in/adam-robert-smith/"
         ]
       }
     </script>
@@ -81,10 +79,17 @@
         </svg></a
       >
       <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-        <a href="index.html#experience">Experience</a>
-        <a href="index.html#projects">Projects</a>
-        <a href="index.html#agents">AI agents</a>
-        <a href="index.html#contact">Contact</a>
+        <div class="section-links">
+          <a href="index.html#about">About</a>
+          <a href="index.html#numbers">Numbers</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#agents">AI agents</a>
+          <a href="index.html#education">Education</a>
+          <a href="index.html#skills">Skills</a>
+          <a href="index.html#outside-work">Outside work</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
       </nav>
       <a class="button header-resume" href="assets/adam_smith_resume.pdf" title="One-page résumé (PDF)"
         >Résumé<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -103,6 +108,7 @@
     </header>
 
     <main id="main">
+      <h1 class="resume-title" hidden>Adam Smith, Senior Software Engineer</h1>
       <section id="about" class="intro" aria-labelledby="intro-title">
         <div class="intro-art">
           <img
@@ -169,7 +175,6 @@
           <ul class="intro-links" aria-label="Profiles">
             <li><a href="https://www.linkedin.com/in/adam-robert-smith/">LinkedIn</a></li>
             <li><a href="https://github.com/adamruns">GitHub</a></li>
-            <li><a href="https://x.com/tokensmax">X</a></li>
           </ul>
         </div>
       </section>
@@ -181,34 +186,14 @@
         </div>
         <div class="stories">
           <div class="choices" role="group" aria-label="Choose a story" hidden>
-            <button type="button" aria-controls="career-story" aria-pressed="true">
-              <strong>2</strong> <span>promotions in under two years</span>
-            </button>
-            <button type="button" aria-controls="github-story" aria-pressed="false">
+            <button type="button" aria-controls="github-story" aria-pressed="true">
               <strong>3,647</strong> <span>GitHub contributions in a year</span>
             </button>
             <button type="button" aria-controls="loans-story" aria-pressed="false">
               <strong>$119.6M</strong> <span>in recorded disbursements</span>
             </button>
-            <button type="button" aria-controls="clemson-story" aria-pressed="false">
-              <strong>26</strong> <span>semesters of grade history</span>
-            </button>
           </div>
           <div class="stories-body" aria-live="polite" aria-atomic="true">
-            <article id="career-story">
-              <h3>Two promotions and a master’s</h3>
-              <p>
-                I joined MedShift a month after college. In under two years,
-                I went from Engineer I to Senior and earned my master’s in
-                computer science at Clemson while working full-time.
-              </p>
-              <ol class="milestones" aria-label="Milestones">
-                <li><time datetime="2025-01">Jan ’25</time><span>Engineer I</span></li>
-                <li><time datetime="2026-02">Feb ’26</time><span>Engineer II</span></li>
-                <li><time datetime="2026-05">May ’26</time><span>M.S.</span></li>
-                <li><time datetime="2026-12">Dec ’26</time><span>Senior</span></li>
-              </ol>
-            </article>
             <article id="github-story">
               <h3>A year on GitHub</h3>
               <p>
@@ -236,56 +221,7 @@
                 That total includes historical payments added at launch.
                 Disbursements are money paid out and don’t represent revenue.
               </p>
-              <a class="text-link" href="#experience">My work at MedShift ↓</a>
-            </article>
-            <article id="clemson-story">
-              <h3>Which professor should I take?</h3>
-              <p>
-                I built iROAR Premium so Clemson students can compare
-                instructors while choosing classes. It puts ratings and
-                <b>26 semesters</b> of published grade history right beside
-                the course listings.
-              </p>
-              <figure>
-                <svg viewBox="0 0 300 64" width="300" height="64" role="img" aria-label="Grade distribution records bundled per semester, from 2,570 in fall 2013 to 3,131 in spring 2026">
-                  <defs>
-                    <linearGradient id="hue" gradientUnits="userSpaceOnUse" x1="0" x2="300">
-                      <stop stop-color="#73dbff" />
-                      <stop offset="1" stop-color="#d2aeff" />
-                    </linearGradient>
-                  </defs>
-                  <g fill="url(#hue)">
-                    <rect x="2.0" width="7.5" y="23.77" height="40.23" rx="2"><title>Fall 2013 · 2,570 records</title></rect>
-                    <rect x="13.5" width="7.5" y="28.16" height="35.84" rx="2"><title>Spring 2014 · 2,290 records</title></rect>
-                    <rect x="25.0" width="7.5" y="16.32" height="47.68" rx="2"><title>Fall 2014 · 3,046 records</title></rect>
-                    <rect x="36.5" width="7.5" y="27.76" height="36.24" rx="2"><title>Spring 2015 · 2,315 records</title></rect>
-                    <rect x="48.0" width="7.5" y="21.72" height="42.28" rx="2"><title>Fall 2015 · 2,701 records</title></rect>
-                    <rect x="59.5" width="7.5" y="26.26" height="37.74" rx="2"><title>Spring 2016 · 2,411 records</title></rect>
-                    <rect x="71.0" width="7.5" y="20.44" height="43.56" rx="2"><title>Fall 2016 · 2,783 records</title></rect>
-                    <rect x="82.5" width="7.5" y="24.95" height="39.05" rx="2"><title>Spring 2017 · 2,495 records</title></rect>
-                    <rect x="94.0" width="7.5" y="19.92" height="44.08" rx="2"><title>Fall 2017 · 2,816 records</title></rect>
-                    <rect x="105.5" width="7.5" y="24.60" height="39.4" rx="2"><title>Spring 2018 · 2,517 records</title></rect>
-                    <rect x="117.0" width="7.5" y="24.20" height="39.8" rx="2"><title>Fall 2018 · 2,543 records</title></rect>
-                    <rect x="128.5" width="7.5" y="17.82" height="46.18" rx="2"><title>Spring 2019 · 2,950 records</title></rect>
-                    <rect x="140.0" width="7.5" y="18.69" height="45.31" rx="2"><title>Fall 2019 · 2,895 records</title></rect>
-                    <rect x="151.5" width="7.5" y="21.78" height="42.22" rx="2"><title>Spring 2020 · 2,697 records</title></rect>
-                    <rect x="163.0" width="7.5" y="16.74" height="47.26" rx="2"><title>Fall 2020 · 3,019 records</title></rect>
-                    <rect x="174.5" width="7.5" y="18.92" height="45.08" rx="2"><title>Spring 2021 · 2,880 records</title></rect>
-                    <rect x="186.0" width="7.5" y="14.24" height="49.76" rx="2"><title>Fall 2021 · 3,179 records</title></rect>
-                    <rect x="197.5" width="7.5" y="18.83" height="45.17" rx="2"><title>Spring 2022 · 2,886 records</title></rect>
-                    <rect x="209.0" width="7.5" y="2.00" height="62.0" rx="2"><title>Fall 2022 · 3,961 records</title></rect>
-                    <rect x="220.5" width="7.5" y="18.44" height="45.56" rx="2"><title>Spring 2023 · 2,911 records</title></rect>
-                    <rect x="232.0" width="7.5" y="11.99" height="52.01" rx="2"><title>Fall 2023 · 3,323 records</title></rect>
-                    <rect x="243.5" width="7.5" y="17.14" height="46.86" rx="2"><title>Spring 2024 · 2,994 records</title></rect>
-                    <rect x="255.0" width="7.5" y="10.84" height="53.16" rx="2"><title>Fall 2024 · 3,396 records</title></rect>
-                    <rect x="266.5" width="7.5" y="15.71" height="48.29" rx="2"><title>Spring 2025 · 3,085 records</title></rect>
-                    <rect x="278.0" width="7.5" y="11.38" height="52.62" rx="2"><title>Fall 2025 · 3,362 records</title></rect>
-                    <rect x="289.5" width="7.5" y="14.99" height="49.01" rx="2"><title>Spring 2026 · 3,131 records</title></rect>
-                  </g>
-                </svg>
-                <figcaption><span>Fall 2013</span><span>Records per term</span><span>Spring 2026</span></figcaption>
-              </figure>
-              <a class="text-link" href="https://adamruns.com/iroarpremium/">Watch the 48-second tour ↗</a>
+              <a class="text-link" href="#experience">My work at MedShift →</a>
             </article>
           </div>
         </div>
@@ -757,6 +693,11 @@
           >
         </div>
       </section>
+      <nav class="section-pager" aria-label="Adjacent sections" hidden>
+        <a rel="prev"></a>
+        <span aria-hidden="true"></span>
+        <a rel="next"></a>
+      </nav>
     </main>
 
     <footer class="site-footer">
@@ -765,7 +706,6 @@
         <a href="mailto:adamruns27@gmail.com">Email</a>
         <a href="https://www.linkedin.com/in/adam-robert-smith/">LinkedIn</a>
         <a href="https://github.com/adamruns">GitHub</a>
-        <a href="https://x.com/tokensmax">X</a>
       </nav>
     </footer>
   </body>

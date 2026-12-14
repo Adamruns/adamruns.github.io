@@ -131,15 +131,24 @@ function initMenu() {
   const header = document.querySelector(".site-header");
   const button = header?.querySelector(".menu-button");
   if (!button) return;
+  const links = header.querySelector(".section-links");
   function setOpen(open) {
+    if (open === header.hasAttribute("data-menu-open")) return;
     button.setAttribute("aria-expanded", String(open));
     header.toggleAttribute("data-menu-open", open);
+    if (links.getAttribute("role") === "tablist") {
+      links.setAttribute("aria-orientation", open ? "vertical" : "horizontal");
+    }
+    if (!open) revealTab(links);
   }
   button.addEventListener("click", (event) => {
     const open = button.getAttribute("aria-expanded") !== "true";
     setOpen(open);
-    // The links precede the menu button in the desktop tab order.
-    if (open && event.detail === 0) header.querySelector(".site-nav a").focus();
+    if (open && event.detail === 0) {
+      (
+        links.querySelector('[aria-selected="true"]') || links.firstElementChild
+      ).focus();
+    }
   });
   header
     .querySelectorAll(".site-nav a")
@@ -156,8 +165,133 @@ function initMenu() {
   document.addEventListener("click", closeOutside);
   document.addEventListener("focusin", closeOutside);
   window
-    .matchMedia("(min-width: 761px)")
+    .matchMedia("(min-width: 1051px)")
     .addEventListener("change", () => setOpen(false));
+}
+
+// Keep the active tab in view without scrolling the page underneath it.
+function revealTab(links) {
+  const active = links.querySelector('[aria-selected="true"]');
+  if (!active || links.scrollWidth <= links.clientWidth) return;
+  links.scrollLeft =
+    active.offsetLeft - (links.clientWidth - active.offsetWidth) / 2;
+}
+
+function initSections() {
+  const pager = document.querySelector(".section-pager");
+  if (!pager) return;
+  const links = document.querySelector(".section-links");
+  const tabs = [...links.querySelectorAll("a")];
+  const panels = tabs.map((tab) => document.getElementById(tab.hash.slice(1)));
+  const previous = pager.querySelector('[rel="prev"]');
+  const next = pager.querySelector('[rel="next"]');
+  const resumeTitle = document.querySelector(".resume-title");
+  const title = document.title;
+  let active = -1;
+
+  function setNeighbor(link, tab) {
+    link.hidden = !tab;
+    if (tab) {
+      link.href = tab.hash;
+      link.textContent = tab.textContent;
+    }
+  }
+
+  function select(index) {
+    if (active !== index) {
+      if (active === 0) panels[0].classList.add("intro-seen");
+      active = index;
+      tabs.forEach((tab, i) => {
+        tab.tabIndex = i === index ? 0 : -1;
+        tab.setAttribute("aria-selected", String(i === index));
+        panels[i].hidden = i !== index;
+      });
+      setNeighbor(previous, tabs[index - 1]);
+      setNeighbor(next, tabs[index + 1]);
+      // The introduction already has the visible page heading.
+      resumeTitle.hidden = index === 0;
+      pager.querySelector("span").textContent = `${index + 1} / ${tabs.length}`;
+      document.title = index
+        ? `${tabs[index].textContent} — Adam Smith`
+        : title;
+    }
+    revealTab(links);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  // Resolve shared links and the browser's Back and Forward buttons.
+  function fromLocation() {
+    const target = document.getElementById(location.hash.slice(1));
+    const index = panels.findIndex((panel) => panel.contains(target));
+    if (index < 0 && location.hash && active >= 0) return;
+    select(Math.max(0, index));
+    if (index >= 0 && target !== panels[index]) {
+      target.scrollIntoView({ behavior: "instant" });
+    }
+  }
+
+  links.setAttribute("role", "tablist");
+  links.setAttribute("aria-label", "Résumé sections");
+  tabs.forEach((tab, i) => {
+    const panel = panels[i];
+    tab.id = `tab-${panel.id}`;
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", panel.id);
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+    panel.tabIndex = 0;
+  });
+
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href]");
+    if (
+      !link ||
+      event.defaultPrevented ||
+      event.button ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    if (!links.contains(link) && !link.getAttribute("href").startsWith("#"))
+      return;
+    const index = tabs.findIndex((tab) => tab.hash === link.hash);
+    if (index < 0) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+    select(index);
+    const focus = links.contains(link) ? tabs[index] : panels[index];
+    focus.focus({ preventScroll: true });
+  });
+
+  links.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const vertical = links.getAttribute("aria-orientation") === "vertical";
+    let index = tabs.indexOf(event.target);
+    if (event.key === "Home") index = 0;
+    else if (event.key === "End") index = tabs.length - 1;
+    else if (event.key === (vertical ? "ArrowDown" : "ArrowRight")) index++;
+    else if (event.key === (vertical ? "ArrowUp" : "ArrowLeft")) index--;
+    else if (event.key === " ") {
+      event.preventDefault();
+      event.target.click();
+      return;
+    } else return;
+    event.preventDefault();
+    index = (index + tabs.length) % tabs.length;
+    if (!vertical) {
+      history.replaceState(null, "", tabs[index].hash);
+      select(index);
+    }
+    tabs[index].focus();
+  });
+
+  fromLocation();
+  pager.hidden = false;
+  window.addEventListener("hashchange", fromLocation);
+  window.addEventListener("resize", () => revealTab(links));
+  document.fonts.ready.then(() => revealTab(links));
 }
 
 function activityLevelThresholds(counts) {
@@ -335,6 +469,7 @@ initPortrait();
 initStories();
 initPhotos();
 initMenu();
+initSections();
 initActivity();
 initAgentFilm();
 if (typeof initAfterglow === "function") initAfterglow();

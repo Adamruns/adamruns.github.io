@@ -1,6 +1,71 @@
 /* Afterglow homepage: a résumé in midnight blue, lit by one animated ribbon. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
 main {
+  flex: 1;
   overflow-x: clip;
+}
+main > section[hidden] {
+  display: none;
+}
+.resume-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+[role="tabpanel"]:focus-visible {
+  outline: none;
+}
+[role="tabpanel"]:focus-visible :is(h1, h2) {
+  text-decoration: underline 2px var(--accent);
+  text-underline-offset: 0.14em;
+}
+.section-pager:not([hidden]) {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  width: min(100% - 2 * var(--gutter), var(--max));
+  margin-inline: auto;
+  padding-block: 12px 24px;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.section-pager span {
+  grid-column: 2;
+}
+.section-pager a:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+}
+.section-pager a:hover {
+  color: var(--text);
+}
+.section-pager [rel="prev"] {
+  justify-self: start;
+}
+.section-pager [rel="next"] {
+  grid-column: 3;
+  justify-self: end;
+}
+.section-pager [rel="prev"]::before {
+  content: "←";
+}
+.section-pager [rel="next"]::after {
+  content: "→";
 }
 
 .intro {
@@ -110,6 +175,11 @@ main {
 .intro-copy > :nth-child(n + 5) {
   animation-delay: 0.24s;
 }
+/* Only play the entrance on the first visit to the About tab. */
+.intro-seen .intro-art,
+.intro-seen .intro-copy > * {
+  animation: none;
+}
 .intro h1,
 .contact h2 {
   color: #fafaff;
@@ -200,14 +270,14 @@ main {
   margin-inline: auto;
   padding-block: clamp(56px, 6vw, 80px);
 }
-.resume-section,
-.contact {
+.section-pager,
+main > section:not([role]) + section {
   position: relative;
   background: linear-gradient(90deg, #96caff, #ad9cff 10%, var(--line) 35%)
     top / 100% 1px no-repeat;
 }
-.resume-section::before,
-.contact::before {
+.section-pager::before,
+main > section:not([role]) + section::before {
   content: "";
   position: absolute;
   top: -8px;
@@ -776,6 +846,7 @@ main {
   text-decoration-color: currentColor;
 }
 .contact {
+  position: relative;
   display: grid;
   justify-items: center;
   isolation: isolate;
@@ -1009,6 +1080,13 @@ main {
 }
 
 @media (max-width: 370px) {
+  .section-pager:not([hidden]) {
+    gap: 6px;
+  }
+  .section-pager a:not([hidden]) {
+    font-size: 14px;
+    gap: 5px;
+  }
   .intro-actions {
     gap: 8px;
   }
@@ -1034,7 +1112,7 @@ main {
 }
 .stories {
   display: grid;
-  grid-template-columns: minmax(240px, 0.9fr) minmax(300px, 1.1fr);
+  grid-template-columns: minmax(210px, 0.7fr) minmax(300px, 1.3fr);
   align-items: start;
   gap: 22px;
 }
@@ -1046,7 +1124,7 @@ main {
 }
 .choices:not([hidden]) {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
 .choices button {
@@ -1132,76 +1210,6 @@ main {
 .stories-body a {
   margin-top: 6px;
 }
-.milestones {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  list-style: none;
-  margin: 24px 0 0;
-  padding: 0;
-  position: relative;
-}
-.milestones::before {
-  content: "";
-  position: absolute;
-  inset: 4px 12.5% auto;
-  height: 1px;
-  background: linear-gradient(90deg, #78c8ff, #bfafff);
-}
-.milestones li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-size: 14px;
-  font-weight: 600;
-}
-.milestones li::before {
-  content: "";
-  position: relative;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px var(--bg);
-  margin-bottom: 9px;
-}
-.milestones li:last-child::before {
-  margin-top: -4px;
-  margin-bottom: 5px;
-  width: 17px;
-  height: 17px;
-  background: #d5bfff;
-  clip-path: polygon(
-    50% 0%,
-    62% 38%,
-    100% 50%,
-    62% 62%,
-    50% 100%,
-    38% 62%,
-    0 50%,
-    38% 38%
-  );
-}
-.milestones time {
-  color: #b4c6e2;
-  font-weight: 400;
-  font-size: 13px;
-}
-.stories figure {
-  margin: 22px 0 10px;
-}
-.stories figure svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.stories figcaption {
-  display: flex;
-  justify-content: space-between;
-  gap: 6px;
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 6px;
-}
 @media (max-width: 760px) {
   #numbers {
     gap: 20px;
@@ -1209,6 +1217,9 @@ main {
   .stories {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
+  }
+  .choices:not([hidden]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .choices button {
     padding: 14px 15px;
@@ -1223,12 +1234,6 @@ main {
   .stories-body h3 {
     font-size: 22px;
   }
-  .milestones li {
-    font-size: 13px;
-  }
-  .milestones time {
-    font-size: 12px;
-  }
 }
 @media (max-width: 370px) {
   .choices button {
@@ -1240,23 +1245,6 @@ main {
   }
   .choices button strong {
     font-size: 28px;
-  }
-  .milestones li,
-  .milestones time,
-  .stories figcaption {
-    font-size: 11px;
-  }
-}
-@media (min-width: 1051px) and (max-width: 1160px) {
-  .choices button strong {
-    font-size: 30px;
-  }
-  .choices button[aria-controls="loans-story"] strong {
-    font-size: 25px;
-  }
-  .choices button {
-    padding: 14px 12px;
-    font-size: 13px;
   }
 }
 
