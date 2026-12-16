@@ -41,13 +41,13 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="assets/css/style.css?v=19" />
-    <link rel="stylesheet" href="assets/css/afterglow.css?v=19" />
+    <link rel="stylesheet" href="assets/css/style.css?v=20" />
+    <link rel="stylesheet" href="assets/css/afterglow.css?v=20" />
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <script src="assets/js/ambient.js?v=19" defer></script>
-    <script src="assets/js/main.js?v=19" defer></script>
+    <script src="assets/js/ambient.js?v=20" defer></script>
+    <script src="assets/js/main.js?v=20" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -447,12 +447,36 @@
         <div class="section-rail">
           <h2 id="projects-title">Projects</h2>
           <p>
-            Outside work, I build apps and help small businesses use AI in
-            accounting, property management, athletics, and education.
+            Outside work, I build websites and tools for small businesses,
+            schools, and students.
           </p>
         </div>
         <div>
-          <article class="site-project" id="gmc" aria-labelledby="gmc-title">
+          <article class="projects" id="magma-concrete" aria-labelledby="magma-title">
+            <a class="project" href="https://www.magma-concrete.com/concrete-contractor-work">
+              <img
+                src="assets/img/projects/magma-concrete.webp"
+                width="1120"
+                height="699"
+                alt="Explore Magma Concrete’s gallery of driveways, patios, and slabs"
+                loading="lazy"
+              />
+            </a>
+            <div class="project">
+              <h3 id="magma-title">Magma Concrete</h3>
+              <p>
+                I rebuilt a Greenville contractor’s site so homeowners can
+                request a quote right from a photo of a patio or driveway.
+                A Cloudflare Worker saves each request before emailing the
+                crew and retries failed notifications.
+              </p>
+              <ul class="intro-links" aria-label="Magma Concrete links">
+                <li><a href="https://www.magma-concrete.com/">Live site</a></li>
+                <li><a href="https://www.magma-concrete.com/concrete-contractor-work">Project gallery</a></li>
+              </ul>
+            </div>
+          </article>
+          <article class="site-project" id="gmc" aria-labelledby="gmc-title" data-snapshot="2026-12-16">
             <div class="comparison-heading">
               <h3 id="gmc-title">Greer Middle College</h3>
               <a class="text-link" href="https://greermiddlecollege.org/">
@@ -462,7 +486,7 @@
                 </svg>
               </a>
             </div>
-            <p>I redesigned the school’s WordPress homepage and 17 other pages.</p>
+            <p>I redesigned the school’s navigation, homepage, and 17 other WordPress pages.</p>
             <figure class="comparison">
               <div class="comparison-toolbar" hidden>
                 <div class="comparison-pages" role="group" aria-label="Greer Middle College page">
@@ -475,7 +499,7 @@
                     data-original="capstone-2026-08"
                     data-path="senior-capstone-project/"
                     data-before="The August 2026 Senior Capstone page shows the school seal in a navy header above the program logo and description."
-                    data-after="The redesign gives students separate paths for a senior project and an internship."
+                    data-after="The Senior Capstone page introduces the project and internship options and shows two students working together."
                     data-note="I made it easier for seniors to compare projects and internships and ask a Capstone coach for help."
                     aria-pressed="false"
                   ><span>Senior </span>Capstone</button>
@@ -485,8 +509,8 @@
                     data-original="records-2026-08"
                     data-path="board-of-directors/board-meeting-documents/"
                     data-before="The August 2026 Board Documents page lists meeting agendas and minutes in a table beneath the navy school header."
-                    data-after="The redesign lists one PDF per row with search and filters above the results."
-                    data-note="I added filters for agendas and minutes and replaced the wide table with one link per PDF."
+                    data-after="The board document library has a search box, a record filter, and a link to each PDF."
+                    data-note="I replaced a wide table with a library where families can find agendas and minutes by meeting date or title."
                     aria-pressed="false"
                   ><span>Board </span>Records</button>
                 </div>
@@ -496,16 +520,16 @@
                   <picture>
                     <source
                       media="(max-width: 600px)"
-                      srcset="assets/img/projects/gmc/home-phone-after.webp"
+                      srcset="assets/img/projects/gmc/home-2026-12-16-phone-after.webp"
                       width="390"
                       height="844"
                     />
                     <img
-                      src="assets/img/projects/gmc/home-desktop-after.webp"
+                      src="assets/img/projects/gmc/home-2026-12-16-desktop-after.webp"
                       width="1366"
                       height="832"
                       loading="lazy"
-                      alt="The redesigned GMC homepage with a student section photo and six shortcuts for families."
+                      alt="The GMC homepage shows students with the Blazers mascot at a pep rally and six shortcuts for families."
                     />
                   </picture>
                   <picture class="comparison-before" hidden>
@@ -541,72 +565,75 @@
                 </svg>
               </a>
             </div>
-            <p>I rebuilt the firm’s fixed-width Yahoo site for phones and desktops.</p>
-            <figure class="comparison">
-              <div class="comparison-toolbar" hidden>
-                <div class="comparison-pages" role="group" aria-label="Smith &amp; Shin CPAs page">
-                  <button type="button" data-page="home" data-original="home-2011" aria-pressed="true">Home<span>page</span></button>
-                  <button
-                    type="button"
-                    data-page="services"
-                    data-original="services-2013"
-                    data-path="services"
-                    data-before="The 2013 Services page lists the firm’s offerings in a single column with a separate note about bookkeeping."
-                    data-after="The new Services page gives each of the firm’s six services its own heading and description."
-                    data-note="I turned the 2013 list into a guide that explains what each of the firm’s six services covers."
-                    aria-pressed="false"
-                  >Services</button>
-                  <button
-                    type="button"
-                    data-page="tips"
-                    data-original="tips-2013"
-                    data-path="tax_tips"
-                    data-before="The 2013 Tax Tips page says “Coming soon” under the heading."
-                    data-after="The new Tax Tips page pairs each deadline with a description of who it applies to."
-                    data-note="In 2013, Tax Tips just said “Coming soon.” I built a calendar that shows who needs to file and when."
-                    aria-pressed="false"
-                  >Tax Tips</button>
+            <p>I made the firm’s site work on phones and turned a “Coming soon” page into a tax calendar.</p>
+            <details class="comparison-details">
+              <summary>See the redesign</summary>
+              <figure class="comparison">
+                <div class="comparison-toolbar" hidden>
+                  <div class="comparison-pages" role="group" aria-label="Smith &amp; Shin CPAs page">
+                    <button type="button" data-page="home" data-original="home-2011" aria-pressed="true">Home<span>page</span></button>
+                    <button
+                      type="button"
+                      data-page="services"
+                      data-original="services-2013"
+                      data-path="services"
+                      data-before="The 2013 Services page lists the firm’s offerings in a single column with a separate note about bookkeeping."
+                      data-after="The new Services page gives each of the firm’s six services its own heading and description."
+                      data-note="I turned the 2013 list into a guide that explains what each of the firm’s six services covers."
+                      aria-pressed="false"
+                    >Services</button>
+                    <button
+                      type="button"
+                      data-page="tips"
+                      data-original="tips-2013"
+                      data-path="tax_tips"
+                      data-before="The 2013 Tax Tips page says “Coming soon” under the heading."
+                      data-after="The new Tax Tips page pairs each deadline with a description of who it applies to."
+                      data-note="In 2013, Tax Tips just said “Coming soon.” I built a calendar that shows who needs to file and when."
+                      aria-pressed="false"
+                    >Tax Tips</button>
+                  </div>
                 </div>
-              </div>
-              <div class="comparison-viewer">
-                <div class="comparison-stage">
-                  <picture>
-                    <source
-                      media="(max-width: 600px)"
-                      srcset="assets/img/projects/smith-and-shin/home-phone-after.webp"
-                      width="390"
-                      height="844"
-                    />
-                    <img
-                      src="assets/img/projects/smith-and-shin/home-desktop-after.webp"
-                      width="1366"
-                      height="832"
-                      loading="lazy"
-                      alt="The new Smith &amp; Shin homepage introduces the firm and links to its services and contact details."
-                    />
-                  </picture>
-                  <picture class="comparison-before" hidden>
-                    <source
-                      media="(max-width: 600px)"
-                      srcset="assets/img/projects/smith-and-shin/home-2011-phone-before.webp"
-                      width="390"
-                      height="844"
-                    />
-                    <img
-                      src="assets/img/projects/smith-and-shin/home-2011-desktop-before.webp"
-                      width="1366"
-                      height="832"
-                      loading="lazy"
-                      alt="The 2011 Smith &amp; Shin homepage shows two partner portraits and long bios beside a narrow column of contact details."
-                    />
-                  </picture>
+                <div class="comparison-viewer">
+                  <div class="comparison-stage">
+                    <picture>
+                      <source
+                        media="(max-width: 600px)"
+                        srcset="assets/img/projects/smith-and-shin/home-phone-after.webp"
+                        width="390"
+                        height="844"
+                      />
+                      <img
+                        src="assets/img/projects/smith-and-shin/home-desktop-after.webp"
+                        width="1366"
+                        height="832"
+                        loading="lazy"
+                        alt="The new Smith &amp; Shin homepage introduces the firm and links to its services and contact details."
+                      />
+                    </picture>
+                    <picture class="comparison-before" hidden>
+                      <source
+                        media="(max-width: 600px)"
+                        srcset="assets/img/projects/smith-and-shin/home-2011-phone-before.webp"
+                        width="390"
+                        height="844"
+                      />
+                      <img
+                        src="assets/img/projects/smith-and-shin/home-2011-desktop-before.webp"
+                        width="1366"
+                        height="832"
+                        loading="lazy"
+                        alt="The 2011 Smith &amp; Shin homepage shows two partner portraits and long bios beside a narrow column of contact details."
+                      />
+                    </picture>
+                  </div>
                 </div>
-              </div>
-              <figcaption aria-live="polite">
-                The 2011 homepage led with partner bios. I added buttons so
-                clients can explore services or contact the firm in one tap.
-              </figcaption>
-            </figure>
+                <figcaption aria-live="polite">
+                  The 2011 homepage led with partner bios. I added buttons so
+                  clients can explore services or contact the firm in one tap.
+                </figcaption>
+              </figure>
+            </details>
           </article>
           <article class="projects" aria-labelledby="iroar-title">
             <a class="project" href="https://adamruns.com/iroarpremium/">

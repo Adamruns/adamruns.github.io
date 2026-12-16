@@ -226,6 +226,8 @@ function initSections() {
     if (index < 0 && location.hash && active >= 0) return;
     select(Math.max(0, index));
     if (index >= 0 && target !== panels[index]) {
+      const comparison = target.querySelector(".comparison-details");
+      if (comparison) comparison.open = true;
       target.scrollIntoView({ behavior: "instant" });
     }
   }
@@ -516,7 +518,8 @@ function initComparison(root) {
         option.setAttribute("aria-pressed", String(option === button));
       }
       showImage(before, button.dataset.original ?? view.page, "before", view.before);
-      showImage(after, view.page, "after", view.after);
+      const snapshot = root.dataset.snapshot;
+      showImage(after, snapshot ? `${view.page}-${snapshot}` : view.page, "after", view.after);
       live.href = site + view.path;
       caption.textContent = view.note;
     });

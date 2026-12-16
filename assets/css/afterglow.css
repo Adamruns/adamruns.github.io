@@ -395,16 +395,16 @@ main > section:not([role]) + section::before {
   text-wrap: pretty;
 }
 
-.role summary {
+.resume-section summary {
   display: grid;
   align-items: center;
   cursor: pointer;
   list-style: none;
 }
-.role summary::-webkit-details-marker {
+.resume-section summary::-webkit-details-marker {
   display: none;
 }
-.role summary::after {
+.resume-section summary::after {
   content: "";
   width: 32px;
   height: 32px;
@@ -415,10 +415,10 @@ main > section:not([role]) + section::before {
     linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat;
   color: var(--accent);
 }
-.role details[open] summary::after {
+.resume-section details[open] > summary::after {
   background-size: 12px 2px, 0 0;
 }
-.role summary:hover::after {
+.resume-section summary:hover::after {
   border-color: var(--accent);
 }
 .medshift-details summary {
@@ -761,10 +761,18 @@ main > section:not([role]) + section::before {
 .site-header:has(#tab-projects[aria-selected="true"]) {
   background: var(--bg);
 }
-.site-project {
-  padding-bottom: 32px;
-  margin-bottom: 36px;
-  border-bottom: 1px solid var(--line);
+#projects article + article {
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.comparison-details summary {
+  grid-template-columns: 1fr auto;
+  margin-top: 10px;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
 }
 .comparison-heading,
 .comparison-toolbar:not([hidden]) {
@@ -1134,11 +1142,11 @@ main > section:not([role]) + section::before {
   .contact h2 {
     -webkit-text-fill-color: currentColor;
   }
-  .role summary::after {
+  .resume-section summary::after {
     content: "+";
     text-align: center;
   }
-  .role details[open] summary::after {
+  .resume-section details[open] > summary::after {
     content: "−";
   }
 }
