@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f7f8fc" />
+    <meta name="theme-color" content="#f2f5fb" />
     <title>Adam Smith, Senior Software Engineer</title>
     <meta
       name="description"
@@ -28,9 +28,10 @@
     <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/style.css?v=22" />
-    <link rel="stylesheet" href="assets/css/dots.css?v=22" />
-    <script src="assets/js/main.js?v=22" defer></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=24" />
+    <link rel="stylesheet" href="assets/css/dots.css?v=24" />
+    <script src="assets/js/main.js?v=24" defer></script>
+    <script src="assets/js/dots.js?v=24" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -63,46 +64,74 @@
         <a href="index.html#projects">Projects</a>
         <a href="index.html#contact">Contact</a>
       </nav>
-      <a class="button button-outline header-resume" href="assets/adam_smith_resume.pdf" title="One-page résumé (PDF)">Résumé</a>
+      <a class="button button-outline header-resume" href="assets/adam_smith_resume.pdf" title="One-page résumé (PDF)">
+        Résumé
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg>
+      </a>
     </header>
 
     <main id="main">
       <section class="hero" id="about" aria-labelledby="intro-title">
-        <h1 id="intro-title">Adam Smith</h1>
-        <img
-          src="assets/img/portrait-dots.svg"
-          width="1000"
-          height="1000"
-          fetchpriority="high"
-          alt="Portrait of Adam Smith, smiling in a blazer, drawn in blue dots"
-        />
+        <div class="hero-title">
+          <p class="location">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="2.8" />
+            </svg>
+            Charlotte, NC
+          </p>
+          <h1 id="intro-title">Adam <span>Smith</span></h1>
+        </div>
+        <div class="dot-art portrait">
+          <img
+            src="assets/img/portrait-dots.svg"
+            width="1000"
+            height="1000"
+            fetchpriority="high"
+            alt="Portrait of Adam Smith, smiling in a blazer, drawn in blue dots"
+          />
+        </div>
         <div class="hero-copy">
-          <p class="role">Senior Software Engineer at MedShift in Charlotte</p>
+          <p class="role">Senior Software Engineer <span>at MedShift</span></p>
           <p>
             I’m one of three people leading MedShift’s Claude rollout. I also build
             the software our team uses to pay out loans and track repayments.
           </p>
           <div class="actions">
-            <a class="button" href="assets/adam_smith_resume.pdf">View résumé</a>
-            <a class="button button-outline" href="mailto:adamruns27@gmail.com">Email me</a>
+            <a class="button" href="assets/adam_smith_resume.pdf">
+              View résumé
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg>
+            </a>
+            <a class="button button-outline" href="mailto:adamruns27@gmail.com">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="4.5" width="20" height="15" rx="3" />
+                <path d="m3 6 9 7 9-7" />
+              </svg>
+              Email me
+            </a>
           </div>
         </div>
       </section>
 
       <section class="agents" id="agents" aria-labelledby="agents-title">
-        <img
-          src="assets/img/film-dots.svg"
-          width="1156"
-          height="667"
-          alt="Clusters of dots branching out from one another, one branch for each file my AI agents read or edited"
-        />
+        <div class="dot-art branches">
+          <img
+            src="assets/img/film-dots.svg"
+            width="1156"
+            height="667"
+            alt="Clusters of dots branching out from one another, one branch for each file my AI agents read or edited"
+          />
+        </div>
         <div class="agents-copy">
           <h2 id="agents-title">Putting AI to work</h2>
           <p>
             Above are 30 days of my Claude Code and Codex sessions, ending October
             23, 2026. Every branch is a file one of them read or edited.
           </p>
-          <a class="text-link" href="assets/video/agent-activity.mp4" data-film-open>Watch it grow</a>
+          <a class="text-link" href="assets/video/agent-activity.mp4" data-film-open>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M10 8v8l6-4z" /></svg>
+            Watch it grow
+          </a>
         </div>
         <div class="columns">
           <div>
@@ -134,7 +163,9 @@
 
       <section id="numbers" aria-labelledby="numbers-title">
         <h2 class="figure" id="numbers-title">
-          <img src="assets/img/figure-dots.svg" width="1830" height="360" alt="$119.6M" loading="lazy" />
+          <span class="dot-art">
+            <img src="assets/img/figure-dots.svg" width="1830" height="360" alt="$119.6M" loading="lazy" />
+          </span>
           recorded in the workflow I built
         </h2>
         <div class="columns">
