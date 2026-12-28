@@ -28,10 +28,10 @@
     <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/style.css?v=24" />
-    <link rel="stylesheet" href="assets/css/dots.css?v=24" />
-    <script src="assets/js/main.js?v=24" defer></script>
-    <script src="assets/js/dots.js?v=24" defer></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=25" />
+    <link rel="stylesheet" href="assets/css/dots.css?v=25" />
+    <script src="assets/js/main.js?v=25" defer></script>
+    <script src="assets/js/dots.js?v=25" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -114,24 +114,30 @@
       </section>
 
       <section class="agents" id="agents" aria-labelledby="agents-title">
-        <div class="dot-art branches">
-          <img
-            src="assets/img/film-dots.svg"
-            width="1156"
-            height="667"
-            alt="Clusters of dots branching out from one another, one branch for each file my AI agents read or edited"
-          />
-        </div>
         <div class="agents-copy">
           <h2 id="agents-title">Putting AI to work</h2>
           <p>
-            Above are 30 days of my Claude Code and Codex sessions, ending October
-            23, 2026. Every branch is a file one of them read or edited.
+            Here’s how I used Claude Code and Codex over 30 days ending October 23,
+            2026. Each dot is a session. Each branch is a file an agent read or edited.
           </p>
-          <a class="text-link" href="assets/video/agent-activity.mp4" data-film-open>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M10 8v8l6-4z" /></svg>
-            Watch it grow
-          </a>
+        </div>
+        <div class="agent-film">
+          <video
+            width="1280"
+            height="720"
+            poster="assets/video/agent-activity.webp"
+            controls
+            muted
+            playsinline
+            preload="none"
+            aria-label="AI agent sessions branching out across files over 30 days while a token counter climbs to 8,004,376,157"
+          >
+            <source src="assets/video/agent-activity.mp4" type="video/mp4" />
+            <a href="assets/video/agent-activity.mp4">View the 30-day animation</a>
+          </video>
+          <button type="button" hidden aria-label="Play agent animation">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z" /></svg>
+          </button>
         </div>
         <div class="columns">
           <div>
@@ -614,27 +620,6 @@
         </ul>
       </section>
     </main>
-
-    <dialog class="film-dialog" id="film-dialog" aria-label="30 days of AI agent sessions">
-      <button class="dialog-close" type="button" aria-label="Close film">×</button>
-      <video
-        width="1280"
-        height="720"
-        poster="assets/video/agent-activity.webp"
-        controls
-        muted
-        loop
-        playsinline
-        preload="none"
-        aria-label="AI agent sessions branching out across files over 30 days while a token counter climbs to 8,004,376,157"
-      >
-        <source src="assets/video/agent-activity.mp4" type="video/mp4" />
-      </video>
-      <p>
-        My Claude Code and Codex sessions, drawn with Gource. Each dot is a session,
-        and each branch is a file it read or edited. Names are hidden.
-      </p>
-    </dialog>
 
     <template id="comparison-tools">
       <div class="comparison-devices" role="group" aria-label="Screenshot size">
