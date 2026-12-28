@@ -137,6 +137,10 @@ main section {
 }
 .agent-film {
   position: relative;
+  /* Fit the entire 4:3 film, including the counter, above a landscape phone's toolbar. */
+  width: 100%;
+  max-width: 112svh;
+  justify-self: center;
 }
 .agent-film video {
   width: 100%;
@@ -478,21 +482,26 @@ details > summary:hover {
   text-underline-offset: 0.16em;
 }
 
+/* Wide phones in landscape have room for the explanation beside the film. */
+@media (max-width: 699px), (max-width: 860px) and (min-height: 501px) {
+  .agents {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .agents-copy {
+    max-width: 36em;
+    margin-bottom: 20px;
+  }
+}
 @media (max-width: 860px) {
   .hero .button {
     gap: 8px;
     padding-inline: 14px;
     font-size: 16px;
   }
-  .agents,
   .columns,
   .rows > li,
   .split {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .agents-copy {
-    max-width: 36em;
-    margin-bottom: 20px;
   }
   .outside {
     grid-template-columns: minmax(0, 1fr);

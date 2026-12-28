@@ -28,10 +28,10 @@
     <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/style.css?v=25" />
-    <link rel="stylesheet" href="assets/css/dots.css?v=25" />
-    <script src="assets/js/main.js?v=25" defer></script>
-    <script src="assets/js/dots.js?v=25" defer></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=26" />
+    <link rel="stylesheet" href="assets/css/dots.css?v=26" />
+    <script src="assets/js/main.js?v=26" defer></script>
+    <script src="assets/js/dots.js?v=26" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -117,23 +117,29 @@
         <div class="agents-copy">
           <h2 id="agents-title">Putting AI to work</h2>
           <p>
-            Here’s how I used Claude Code and Codex over 30 days ending October 23,
-            2026. Each dot is a session. Each branch is a file an agent read or edited.
+            Each moving dot is a Claude Code or Codex session. The branches trace
+            files my agents worked on in the 30 days ending December 28, 2026.
+            The token count includes cached input.
           </p>
         </div>
         <div class="agent-film">
           <video
-            width="1280"
-            height="720"
-            poster="assets/video/agent-activity.webp"
+            width="1920"
+            height="1440"
+            poster="assets/video/agent-activity.webp?v=20261228"
             controls
             muted
             playsinline
             preload="none"
-            aria-label="AI agent sessions branching out across files over 30 days while a token counter climbs to 8,004,376,157"
+            aria-label="Claude Code and Codex sessions branching across files over 30 days through December 28, 2026. The count reaches 13,914,505,391 tokens including cached input."
           >
-            <source src="assets/video/agent-activity.mp4" type="video/mp4" />
-            <a href="assets/video/agent-activity.mp4">View the 30-day animation</a>
+            <source
+              media="(max-width: 640px), (max-height: 500px)"
+              src="assets/video/agent-activity-mobile.mp4?v=20261228"
+              type="video/mp4"
+            />
+            <source src="assets/video/agent-activity.mp4?v=20261228" type="video/mp4" />
+            <a href="assets/video/agent-activity.mp4?v=20261228">View the 30-day animation</a>
           </video>
           <button type="button" hidden aria-label="Play agent animation">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z" /></svg>

@@ -11,15 +11,12 @@ from io import BytesIO
 from pathlib import Path
 
 from fontTools.ttLib import TTFont
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 ASSETS = Path(__file__).resolve().parent.parent / 'assets'
 BLUE = '#1b36f5'
 FIGURE = '$119.6M'
-FILM_BACKGROUND = (9, 17, 30)
-# The poster has a date and token count burned into this corner.
-FILM_COUNTER = (0, 530, 620, 720)
-FILM_SPACING = 4.5
+FILM_SPACING = 6.75
 FUNDED_APPLICATIONS = 1087
 PORTRAIT_CROP = (46, 0, 586, 540)
 PORTRAIT_SIZE = 1000
@@ -80,9 +77,10 @@ def draw_portrait() -> None:
 
 def draw_film() -> None:
     """Redraw the film's poster in ink, so its brightest branches get the largest dots."""
-    poster = Image.open(ASSETS / 'video/agent-activity.webp').convert('RGB')
-    ImageDraw.Draw(poster).rectangle(FILM_COUNTER, fill=FILM_BACKGROUND)
-    light = ImageChops.difference(poster, Image.new('RGB', poster.size, FILM_BACKGROUND)).convert('L')
+    poster = Image.open(ASSETS / 'video/agent-activity.webp').convert('L')
+    # The 1920 × 1440 poster has a token count below the tree and a date in the lower left.
+    light = poster.crop((0, 0, poster.width, 1280))
+    ImageDraw.Draw(light).rectangle((0, 1140, 610, 1280), fill=0)
     left, top, right, bottom = light.point(lambda value: 255 if value > 70 else 0).getbbox()
     light = light.crop((left - 8, top - 8, right + 8, bottom + 8))
     # Each dot takes the brightest pixel under it, because averaging would erase thin branches.
