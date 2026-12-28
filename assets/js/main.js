@@ -4,6 +4,22 @@ document.querySelectorAll("[data-year]").forEach((node) => {
   node.textContent = new Date().getFullYear();
 });
 
+// Keep the current job's dots growing, with a row for each year.
+function initTenure() {
+  const current = document.querySelector("[data-since]");
+  if (!current) return;
+  const [startYear, startMonth] = current.dataset.since.split("-").map(Number);
+  const today = new Date();
+  const total = (today.getFullYear() - startYear) * 12 + today.getMonth() + 2 - startMonth;
+  const years = [];
+  for (let remaining = total; remaining > 0; remaining -= 12) {
+    const year = document.createElement("span");
+    year.style.setProperty("--months", Math.min(12, remaining));
+    years.push(year);
+  }
+  current.replaceChildren(...years);
+}
+
 function setupDialog(dialog) {
   if (!dialog) return () => {};
   dialog
@@ -107,79 +123,6 @@ function initPhotos() {
   );
 }
 
-function initMenu() {
-  const header = document.querySelector(".site-header");
-  const button = header?.querySelector(".menu-button");
-  if (!button) return;
-  const links = header.querySelector(".site-nav");
-
-  function setOpen(open) {
-    button.setAttribute("aria-expanded", String(open));
-    header.toggleAttribute("data-menu-open", open);
-  }
-
-  button.addEventListener("click", (event) => {
-    const open = button.getAttribute("aria-expanded") !== "true";
-    setOpen(open);
-    // A keyboard click has no pointer detail.
-    if (open && event.detail === 0) links.querySelector("a").focus();
-  });
-  links.addEventListener("click", (event) => {
-    if (event.target.closest("a")) setOpen(false);
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || !header.hasAttribute("data-menu-open")) return;
-    setOpen(false);
-    button.focus();
-  });
-
-  function closeOutside(event) {
-    if (!header.contains(event.target)) setOpen(false);
-  }
-
-  document.addEventListener("click", closeOutside);
-  document.addEventListener("focusin", closeOutside);
-  window
-    .matchMedia("(min-width: 1051px)")
-    .addEventListener("change", () => setOpen(false));
-}
-
-function initCurrentSection() {
-  const sections = document.querySelectorAll("main > section");
-  const links = [...document.querySelectorAll(".site-nav a")];
-  if (!sections.length || !window.IntersectionObserver) return;
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const { isIntersecting, target } of entries) {
-        if (!isIntersecting) continue;
-        const current = target.dataset.nav ?? target.id;
-        for (const link of links) {
-          if (link.hash === `#${current}`) link.setAttribute("aria-current", "true");
-          else link.removeAttribute("aria-current");
-        }
-      }
-    },
-    { rootMargin: "-45% 0px -54%" },
-  );
-  sections.forEach((section) => observer.observe(section));
-}
-
-// The dock only needs its own links while the page's résumé button is off screen.
-function initDock() {
-  const header = document.querySelector(".site-header");
-  const actions = document.querySelectorAll(".hero .actions, .contact .actions");
-  if (!actions.length || !window.IntersectionObserver) return;
-  const visible = new Set();
-  const observer = new IntersectionObserver((entries) => {
-    for (const { isIntersecting, target } of entries) {
-      if (isIntersecting) visible.add(target);
-      else visible.delete(target);
-    }
-    header.toggleAttribute("data-actions-visible", visible.size > 0);
-  });
-  actions.forEach((group) => observer.observe(group));
-}
-
 function initFilm() {
   const dialog = document.querySelector("#film-dialog");
   const opener = document.querySelector("[data-film-open]");
@@ -195,13 +138,6 @@ function initFilm() {
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) video.pause();
   });
-}
-
-// Phones start with the second comparison closed to keep the page short.
-function initComparisonDetails() {
-  const details = document.querySelector("#smith-and-shin .comparison-details");
-  if (!details || location.hash === "#smith-and-shin") return;
-  details.open = !matchMedia("(max-width: 560px)").matches;
 }
 
 function initComparison(root) {
@@ -326,15 +262,16 @@ function initComparison(root) {
       showSplit(button.value);
     });
   }
+  // Opening moves the project to a full-width row, which can push it off screen.
+  root.querySelector(".comparison-details").addEventListener("toggle", (event) => {
+    if (event.target.open) root.scrollIntoView({ block: "nearest" });
+  });
   toolbar.hidden = false;
   stage.querySelector(".comparison-before").hidden = false;
   showSplit(reset.value);
 }
 
+initTenure();
 initPhotos();
-initMenu();
-initCurrentSection();
-initDock();
 initFilm();
-initComparisonDetails();
 document.querySelectorAll(".site-project").forEach(initComparison);
