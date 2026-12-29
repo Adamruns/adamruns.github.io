@@ -1,0 +1,228 @@
+/* Three variations of the centered portrait in design D. */
+#agents {
+  margin-top: calc(-1 * clamp(8px, 2vw, 32px));
+}
+#agents p {
+  color: var(--soft-ink);
+}
+.orbit .legend {
+  max-width: 30em;
+  padding-left: 14px;
+  border-left: 2px solid #8aa6df;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.orbit .agent-film {
+  max-width: 124svh;
+}
+
+/* D2 reuses the interactive ink from B, with the wave confined to the photo. */
+.ripple {
+  --paper: #fbfcff;
+}
+.ripple main {
+  row-gap: clamp(64px, 7vw, 104px);
+}
+.ripple #agents.examples {
+  margin-top: calc(-1 * clamp(64px, 7vw, 104px));
+}
+.ripple .site-header.sun {
+  background: #f4f8ff;
+}
+.ripple .hero.sun {
+  background: linear-gradient(#f4f8ff, #edf4ff 48%, #fbfcff);
+  border-bottom: 0;
+}
+.ripple .wave-canvas,
+.flight {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: calc(clamp(56px, 4.5vw, 86px) + clamp(60px, 5vw, 77px));
+  transform: translateY(-50%);
+}
+.ripple .wave-canvas {
+  width: 100%;
+  height: clamp(160px, 16vw, 238px);
+  opacity: 0.68;
+  mask-image:
+    linear-gradient(90deg, #000, #000a 29%, #0001 49%, #000a 71%, #000),
+    linear-gradient(transparent, #000 10% 81%, transparent 99%);
+  mask-composite: intersect;
+}
+.ripple .hero.sun h1 {
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+.ripple .hero.sun h1::after {
+  display: inline-block;
+  content: "";
+  width: 0.115em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #3564d9;
+  margin-left: 0.04em;
+}
+.ripple .hero .button:not(.button-outline) {
+  background-color: var(--blue);
+  border-color: var(--blue);
+}
+.ripple .hero .button:not(.button-outline):hover {
+  background-color: var(--ink);
+}
+.examples {
+  padding-top: clamp(40px, 4.5vw, 60px);
+  border-top: 1px solid var(--line);
+}
+.examples h2 {
+  text-align: center;
+}
+.examples .columns {
+  margin-top: clamp(28px, 3vw, 44px);
+}
+.sketch {
+  display: block;
+  width: 84px;
+  stroke: var(--blue);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.4;
+  fill: none;
+  margin: 0 0 20px -12px;
+}
+
+/* D3 borrows C's serif lettering and the colors of the balloon portrait. */
+.postcard {
+  --paper: #fcfbf7;
+  --line: #d7d8db;
+}
+.postcard .site-header.sun,
+.postcard .hero.sun {
+  background: var(--paper);
+}
+.postcard .hero.sun {
+  border-color: var(--line);
+}
+.flight {
+  width: min(100%, 1150px);
+  color: #6b89cb;
+  mask-image: linear-gradient(90deg, transparent, black 13% 87%, transparent);
+}
+.flight svg {
+  display: block;
+  width: 100%;
+}
+.postcard .hero.sun h1,
+.interview h2 {
+  font-family: "Times New Roman", Times, serif;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+}
+.postcard .hero.sun h1 {
+  font-size: clamp(94px, 9.4vw, 144px);
+  margin-block: 20px 12px;
+}
+.postcard em {
+  color: var(--blue);
+}
+.postcard .hero.sun .title {
+  color: var(--ink);
+}
+.postcard .hero.sun .button-outline {
+  color: var(--blue);
+  border: 1px solid transparent;
+  padding-inline: 10px;
+}
+.postcard .hero.sun .button-outline:hover {
+  background: transparent;
+  text-decoration: underline;
+}
+.interview h2 {
+  font-size: clamp(46px, 5.6vw, 78px);
+  margin-bottom: 0.6em;
+}
+.interview > div {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  border-top: 1px solid var(--line);
+  padding-block: clamp(22px, 2.5vw, 38px);
+  gap: 12px 32px;
+}
+.interview > div:last-child {
+  padding-bottom: 0;
+}
+.interview h3 {
+  font-weight: 580;
+  line-height: 1.25;
+}
+@media (max-width: 860px) {
+  .examples .columns {
+    gap: 32px;
+    width: min(100%, 32em);
+    margin-inline: auto;
+  }
+  .examples .columns > div {
+    display: grid;
+    grid-template-columns: 78px 1fr;
+    column-gap: 16px;
+  }
+  .sketch {
+    width: 100%;
+    grid-row: span 2;
+    margin: 0;
+  }
+  .interview > div {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 720px) {
+  .flight,
+  .ripple .wave-canvas {
+    top: 90px;
+  }
+  .flight {
+    width: 127%;
+  }
+  .ripple .wave-canvas {
+    height: 148px;
+  }
+  .postcard .hero.sun h1 {
+    font-size: min(17vw, 95px);
+    margin-block: 16px 10px;
+  }
+}
+@media (max-width: 520px) {
+  .examples h2 {
+    text-align: left;
+  }
+  .examples .columns > div {
+    grid-template-columns: 52px 1fr;
+    gap: 10px 12px;
+    align-items: center;
+  }
+  .examples .columns h3 {
+    margin: 0;
+  }
+  .sketch {
+    grid-row: auto;
+  }
+  .examples .columns p {
+    grid-column: 1 / -1;
+  }
+  .examples h3, .interview h3 {
+    font-size: 22px;
+  }
+  .interview h2 {
+    font-size: 11.2vw;
+  }
+}
+@media (max-width: 365px) {
+  .ripple .wave-canvas,
+  .flight {
+    top: 66px;
+  }
+  .ripple .wave-canvas {
+    height: 115px;
+  }
+}
