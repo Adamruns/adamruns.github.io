@@ -1,5 +1,100 @@
 "use strict";
 
+// The wave responds to pointer movement and rests when the pointer stops.
+(() => {
+  const canvas = document.querySelector(".wave-canvas");
+  const ctx = canvas?.getContext("2d");
+  if (!ctx || !window.ResizeObserver) return;
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const { sin, cos } = Math;
+  let points = [],
+    width,
+    height,
+    dx = 0,
+    dy = 0,
+    toX = 0,
+    toY = 0,
+    frame;
+
+  function render() {
+    ctx.clearRect(0, 0, width, height);
+    for (const p of points) {
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x + dx * p.depth, p.y + dy * p.depth, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function build() {
+    width = canvas.offsetWidth;
+    height = canvas.offsetHeight;
+    const scale = Math.min(3, devicePixelRatio || 1);
+    canvas.width = width * scale;
+    canvas.height = height * scale;
+    ctx.scale(scale, scale);
+    const phone = matchMedia("(max-width: 720px)").matches;
+    const cols = phone ? 100 : 128;
+    const rows = phone ? 29 : 48;
+    const size = phone ? Math.min(1.4, width / 355) : Math.max(1.3, width / 455);
+    let seed = 11;
+    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    points = [];
+    for (let i = 0; i <= cols; i++) {
+      const u = i / cols;
+      for (let j = 0; j <= rows; j++) {
+        const v = j / rows - 0.5;
+        const phase = (phone ? 7.9 : 8.2) * u - 0.34 + 2.22 * v;
+        const opacity = phone ? 1 : clamp((u - 0.045) * 4.2);
+        const scatter = phone ? 0 : (1 - opacity) ** 3;
+        const x = u * 752 + 40 * v + sin(u * 9 + 0.4) * v * 108;
+        const y = 249 + sin(phase) * (113 + 54 * v) + v * 204 + 54 * sin(u * 10 - 0.29 + v * 4);
+        const z = 0.5 + 0.5 * sin(u * 5.2 - v * 3.45);
+        const color = [65 - 51 * z, 151 - 111 * z, 253 - 126 * z * z].map(Math.round);
+        points.push({
+          x: (phone ? (x - 90) / 555 : (x + 4) / 642) * width + scatter * 74 * (random() - 0.5),
+          y: (y / 536) * height + scatter * 166 * (random() - 0.5),
+          depth: z - 0.5,
+          r: (0.49 + z) * size,
+          color: "rgba(" + color.join(",") + "," + opacity * (0.48 + 0.52 * z) + ")",
+        });
+      }
+    }
+    points.sort((a, b) => a.depth - b.depth);
+    render();
+  }
+
+  function ease() {
+    dx += (toX - dx) * 0.085;
+    dy += (toY - dy) * 0.085;
+    render();
+    frame = Math.abs(dx - toX) + Math.abs(dy - toY) > 0.1 ? requestAnimationFrame(ease) : 0;
+  }
+  function steer(x, y) {
+    toX = x;
+    toY = y;
+    if (!frame && !motion.matches) frame = requestAnimationFrame(ease);
+  }
+  const section = canvas.closest("section");
+  section.addEventListener("pointermove", (event) => {
+    if (motion.matches || event.pointerType === "touch") return;
+    const bounds = canvas.getBoundingClientRect();
+    steer(
+      (clamp((event.clientX - bounds.left) / width) - 0.5) * 38,
+      ((event.clientY - bounds.top) / height - 0.5) * 40,
+    );
+  });
+  section.addEventListener("pointerleave", () => steer(0, 0));
+  motion.addEventListener("change", () => {
+    cancelAnimationFrame(frame);
+    frame = dx = dy = toX = toY = 0;
+    render();
+  });
+  new ResizeObserver(build).observe(canvas);
+  build();
+})();
+
 (() => {
   if (!window.ResizeObserver || !window.IntersectionObserver) return;
 
@@ -16,8 +111,7 @@
   const clamp = (value) => Math.max(0, Math.min(1, value));
   const turn = 2 * Math.PI;
 
-  // draw_dots.py groups round, zero-length strokes by diameter. Use those exact
-  // positions so the face, file branches and application count match the SVGs.
+  // Read the exact application dots from the fallback SVG.
   async function readDots(image) {
     const response = await fetch(image.src, { cache: "force-cache" });
     if (!response.ok) return [];
@@ -32,63 +126,6 @@
     return dots;
   }
 
-  // Loosen the edges of the printed portrait into individual airborne dots.
-  // Keep the same composition when reloaded or resized.
-  function scatter(dots) {
-    const ink = [];
-    const accents = [];
-    let seed = 17;
-    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    for (const dot of dots) {
-      const { x, y } = dot;
-      const outside = Math.hypot((x - 380) / 233, (y - 305) / 272);
-      const sky = (y < 515 || x < 295) && outside > 1 && dot.radius < 3.4;
-      const jacket = clamp((y + 0.29 * (x - 500) - 790) / 213);
-      const spread = sky ? 1 : jacket;
-      const angle = random() * turn;
-      const distance = spread * spread * random();
-      dot.x += 56 + distance * (215 * Math.cos(angle) + 240 * jacket);
-      dot.y += -30 + distance * 164 * Math.sin(angle);
-      if (sky) {
-        dot.radius = random() < 0.14 ? 2 + 5 * random() : 0;
-        // Leave negative space around the eyes, smile and the adjacent copy.
-        if (dot.x < 44 || Math.hypot((dot.x - 440) / 256, (dot.y - 276) / 300) < 1) continue;
-        if (dot.radius) accents.push(dot);
-      } else {
-        dot.radius *= 1 - 0.67 * jacket;
-        ink.push(dot);
-      }
-      dot.radius *= clamp((dot.y + 130) / 130) * clamp((1130 - dot.y) / 160);
-      dot.drift = spread * (8 + random() * 34);
-      dot.phase = random() * turn;
-    }
-    return { ink, accents };
-  }
-
-  // Rows of dots travel along a twisting surface behind the portrait.
-  function ribbon(context, time, compact) {
-    const step = compact ? 22 : 16;
-    const rows = compact ? 23 : 34;
-    for (let row = 0; row <= rows; row++) {
-      const v = row / rows;
-      context.beginPath();
-      for (let x = -128 + ((time * 38 + v * 260) % step); x < 1640; x += step) {
-        const wave = x * 0.005 + 1.2 * Math.sin(time * 0.62) - 0.6;
-        const y = 770 - x * 0.23 - 176 * Math.cos(wave + v) + (v - 0.5) * 430
-          + 125 * Math.sin(x * 0.007 - v * 4 + time * 0.7);
-        const edge = clamp((x + (compact ? 12 : 104)) / 225) * clamp((1640 - x) / 260)
-          * clamp((1110 - y) / 160) * clamp((y + 136) / 170);
-        const behind = clamp((Math.hypot((x - 440) / 267, (y - 345) / 350) - 1) * 3);
-        const radius = edge * behind * (compact ? 6 : 4.2) * (0.81 + 0.19 * Math.cos(wave + v * 3));
-        if (radius < 0.6) continue;
-        context.moveTo(x + radius, y);
-        context.arc(x, y, radius, 0, turn);
-      }
-      context.fillStyle = `hsla(${231 - v * 39}, 78%, 51%, ${0.14 + 0.53 * Math.sin(v * Math.PI)})`;
-      context.fill();
-    }
-  }
-
   async function mount(root) {
     const image = root.querySelector("img");
     const canvas = document.createElement("canvas");
@@ -98,8 +135,6 @@
     const dots = await readDots(image).catch(() => []);
     if (!dots.length) return;
 
-    const portrait = root.classList.contains("portrait");
-    const { ink, accents } = portrait ? scatter(dots) : { ink: dots };
     const width = Number(image.getAttribute("width"));
     const height = Number(image.getAttribute("height"));
     canvas.setAttribute("aria-hidden", "true");
@@ -111,26 +146,12 @@
     let pointer = null;
     let ripple = null;
     let gradient;
-    let compact;
 
     function drawDots(points, color) {
       context.beginPath();
       for (const dot of points) {
         let { x, y, radius } = dot;
-        if (portrait) {
-          // A rolling current gathers the outer dots into the silhouette.
-          const drift = dot.drift * Math.sin(time * 0.9 + dot.phase);
-          x += drift;
-          y += drift * 0.46;
-          if (time < 2) {
-            const opening = clamp(1 - time + (x + y - 1000) * 0.00035) ** 3;
-            const distance = opening * (24 + dot.drift * 8);
-            x += distance * Math.cos(dot.phase);
-            y += distance * Math.sin(dot.phase);
-            radius *= 1 - opening * 0.24;
-          }
-        } else if (time < 2) {
-          // Pass a single wave through the diagram and figure, then rest.
+        if (time < 2) {
           const crest = (x / width + 0.2 - time * 0.7) * 6;
           const wave = Math.exp(-crest * crest * 2);
           y += 15 * wave * Math.sin(crest * 4) * Math.sin(Math.PI * y / height);
@@ -163,12 +184,8 @@
     }
 
     function render() {
-      context.clearRect(-width, -height, 3 * width, 3 * height);
-      if (portrait) {
-        ribbon(context, time, compact);
-        drawDots(accents, "#4278ef85");
-      }
-      drawDots(ink, gradient);
+      context.clearRect(0, 0, width, height);
+      drawDots(dots, gradient);
     }
 
     function tick(now) {
@@ -176,7 +193,7 @@
       const elapsed = last ? Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
       time += elapsed;
-      // Let the image recover even if the cursor comes to rest on the face.
+      // Let the image recover even if the cursor comes to rest.
       if (pointer) {
         pointer.age += elapsed;
         const target = pointer.age < 0.16 ? 1 : 0;
@@ -188,7 +205,7 @@
         if (ripple.age >= 1) ripple = null;
       }
       render();
-      if (portrait || time < 2 || ripple || pointer) {
+      if (time < 2 || ripple || pointer) {
         frame = requestAnimationFrame(tick);
       } else {
         last = 0;
@@ -211,12 +228,11 @@
       const ratio = Math.min(devicePixelRatio, 2);
       const box = root.getBoundingClientRect();
       const bounds = canvas.getBoundingClientRect();
-      compact = box.width < 360;
       canvas.width = Math.round(bounds.width * ratio);
       canvas.height = Math.round(bounds.height * ratio);
       const scale = (box.width * ratio) / width;
       context.setTransform(scale, 0, 0, scale, (box.left - bounds.left) * ratio, (box.top - bounds.top) * ratio);
-      gradient = context.createLinearGradient(0, 0, portrait ? 420 : width, height);
+      gradient = context.createLinearGradient(0, 0, width, height);
       gradient.addColorStop(0, "#0c2353");
       gradient.addColorStop(0.48, "#193b87");
       gradient.addColorStop(0.8, "#2859d7");

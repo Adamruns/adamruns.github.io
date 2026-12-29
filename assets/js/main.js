@@ -123,65 +123,6 @@ function initPhotos() {
   );
 }
 
-function initFilm() {
-  const video = document.querySelector(".agent-film video");
-  const button = document.querySelector(".agent-film button");
-  if (!video || !button || !window.IntersectionObserver) return;
-
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  let visible = false;
-  let resume = !reduced.matches;
-
-  function showState() {
-    const action = video.ended ? "Replay" : video.paused ? "Play" : "Pause";
-    button.classList.toggle("show-play", video.ended || (video.paused && !resume));
-    button.setAttribute("aria-label", action + " agent animation");
-  }
-
-  function play() {
-    // A low-power or autoplay policy may require a tap to start.
-    video.play().catch((error) => {
-      if (error.name !== "AbortError") {
-        resume = false;
-        showState();
-      }
-    });
-  }
-
-  function update() {
-    if (!visible || document.hidden) video.pause();
-    else if (resume && video.paused && !video.ended) play();
-    showState();
-  }
-
-  // The whole film is a target so controls never cover the date and token count.
-  button.addEventListener("click", () => {
-    resume = video.paused && !reduced.matches;
-    if (video.paused) play();
-    else video.pause();
-  });
-  video.addEventListener("play", showState);
-  video.addEventListener("pause", showState);
-  video.addEventListener("ended", showState);
-  reduced.addEventListener("change", () => {
-    resume = !reduced.matches;
-    if (reduced.matches) video.pause();
-    else update();
-  });
-  document.addEventListener("visibilitychange", update);
-  new IntersectionObserver(
-    ([entry]) => {
-      visible = entry.intersectionRatio >= 0.5;
-      update();
-    },
-    { threshold: [0, 0.5] },
-  ).observe(video);
-
-  video.defaultPlaybackRate = video.playbackRate = 0.75;
-  video.controls = false;
-  button.hidden = false;
-}
-
 function initComparison(root) {
   const live = root.querySelector(".comparison-heading a");
   const site = live.href;
@@ -315,5 +256,4 @@ function initComparison(root) {
 
 initTenure();
 initPhotos();
-initFilm();
 document.querySelectorAll(".site-project").forEach(initComparison);

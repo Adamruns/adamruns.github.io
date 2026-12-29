@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f2f5fb" />
+    <meta name="theme-color" content="#f4f8ff" />
     <title>Adam Smith, Senior Software Engineer</title>
     <meta
       name="description"
@@ -13,25 +13,25 @@
     <meta property="og:title" content="Adam Smith, Senior Software Engineer" />
     <meta
       property="og:description"
-      content="I’m one of three people leading MedShift’s Claude rollout, and I build the tools our team uses to pay out loans."
+      content="I help lead our Claude rollout and build the software our finance team uses to pay out loans and track repayments."
     />
     <meta property="og:type" content="profile" />
     <meta property="og:url" content="https://adamruns.com/" />
-    <meta property="og:image" content="https://adamruns.com/assets/img/social-card.png?v=12" />
+    <meta property="og:image" content="https://adamruns.com/assets/img/social-card.png?v=13" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Adam Smith, Senior Software Engineer in Charlotte, beside a portrait drawn in blue dots"
+      content="Adam Smith, Senior Software Engineer at MedShift, with a candid photo against a wave of blue dots"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/style.css?v=26" />
-    <link rel="stylesheet" href="assets/css/dots.css?v=26" />
-    <script src="assets/js/main.js?v=26" defer></script>
-    <script src="assets/js/dots.js?v=26" defer></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=27" />
+    <link rel="stylesheet" href="assets/css/dots.css?v=27" />
+    <script src="assets/js/main.js?v=27" defer></script>
+    <script src="assets/js/dots.js?v=27" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -57,7 +57,15 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="wordmark" href="index.html">adamruns</a>
+      <div class="geo">
+        <a class="sigil" href="index.html" aria-label="Adam Smith, home">
+          <svg viewBox="0 0 46 34" fill="none" aria-hidden="true">
+            <path d="m14 5-11 12 11 12M32 5l11 12-11 12" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="23" cy="17" r="4.6" fill="#396ae4" />
+          </svg>
+        </a>
+        Charlotte, NC
+      </div>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="index.html#agents">AI</a>
         <a href="index.html#experience">Work</a>
@@ -72,102 +80,83 @@
 
     <main id="main">
       <section class="hero" id="about" aria-labelledby="intro-title">
-        <div class="hero-title">
-          <p class="location">
+        <canvas class="wave-canvas" aria-hidden="true"></canvas>
+        <img
+          class="pic"
+          src="assets/img/optimized/balloon-portrait.webp"
+          alt="Adam Smith smiling in a hot air balloon"
+          width="512"
+          height="512"
+          fetchpriority="high"
+        />
+        <h1 id="intro-title">Adam Smith</h1>
+        <p class="title">Senior Software Engineer at&nbsp;MedShift</p>
+        <p class="intro">
+          I help lead our Claude rollout and build the software our finance team
+          uses to pay out loans and track repayments.
+        </p>
+        <div class="actions">
+          <a class="button" href="assets/adam_smith_resume.pdf">
+            View résumé
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg>
+          </a>
+          <a class="button button-outline" href="mailto:adamruns27@gmail.com">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
-              <circle cx="12" cy="10" r="2.8" />
+              <rect x="2" y="4.5" width="20" height="15" rx="3" />
+              <path d="m3 6 9 7 9-7" />
             </svg>
-            Charlotte, NC
-          </p>
-          <h1 id="intro-title">Adam <span>Smith</span></h1>
-        </div>
-        <div class="dot-art portrait">
-          <img
-            src="assets/img/portrait-dots.svg"
-            width="1000"
-            height="1000"
-            fetchpriority="high"
-            alt="Portrait of Adam Smith, smiling in a blazer, drawn in blue dots"
-          />
-        </div>
-        <div class="hero-copy">
-          <p class="role">Senior Software Engineer <span>at MedShift</span></p>
-          <p>
-            I’m one of three people leading MedShift’s Claude rollout. I also build
-            the software our team uses to pay out loans and track repayments.
-          </p>
-          <div class="actions">
-            <a class="button" href="assets/adam_smith_resume.pdf">
-              View résumé
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg>
-            </a>
-            <a class="button button-outline" href="mailto:adamruns27@gmail.com">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="2" y="4.5" width="20" height="15" rx="3" />
-                <path d="m3 6 9 7 9-7" />
-              </svg>
-              Email me
-            </a>
-          </div>
+            Email me
+          </a>
         </div>
       </section>
 
-      <section class="agents" id="agents" aria-labelledby="agents-title">
-        <div class="agents-copy">
-          <h2 id="agents-title">Putting AI to work</h2>
-          <p>
-            Each moving dot is a Claude Code or Codex session. The branches trace
-            files my agents worked on in the 30 days ending December 28, 2026.
-            The token count includes cached input.
-          </p>
-        </div>
-        <div class="agent-film">
-          <video
-            width="1920"
-            height="1440"
-            poster="assets/video/agent-activity.webp?v=20261228"
-            controls
-            muted
-            playsinline
-            preload="none"
-            aria-label="Claude Code and Codex sessions branching across files over 30 days through December 28, 2026. The count reaches 13,914,505,391 tokens including cached input."
-          >
-            <source
-              media="(max-width: 640px), (max-height: 500px)"
-              src="assets/video/agent-activity-mobile.mp4?v=20261228"
-              type="video/mp4"
-            />
-            <source src="assets/video/agent-activity.mp4?v=20261228" type="video/mp4" />
-            <a href="assets/video/agent-activity.mp4?v=20261228">View the 30-day animation</a>
-          </video>
-          <button type="button" hidden aria-label="Play agent animation">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z" /></svg>
-          </button>
-        </div>
+      <section class="examples" id="agents" aria-labelledby="agents-title">
+        <h2 id="agents-title">How I put AI to work</h2>
         <div class="columns">
           <div>
-            <h3>For engineers</h3>
+            <svg class="sketch" viewBox="0 0 96 72" aria-hidden="true">
+              <rect x="29" y="8" width="51" height="52" rx="6" fill="#dceaff" />
+              <rect x="15" y="16" width="56" height="49" rx="6" fill="white" />
+              <path d="M16 30h54M27 54v-9m10 9V40m10 14V37" />
+              <path d="M24 23h1m6 0h1" stroke-width="3" />
+              <circle cx="69" cy="49" r="15" fill="#2859c7" />
+              <path d="m62 49 5 5 9-10" stroke="white" stroke-width="3" />
+            </svg>
+            <h3>Self-service reports</h3>
             <p>
-              I led our team’s move to Claude Code. I set up shared conventions,
-              pre-PR checks, MCP integrations, and AI reviews that leave the final
-              call with people.
+              Our finance team can pull its own numbers without asking an engineer.
+              We connected QuickBooks and Metabase as part of our Claude rollout.
             </p>
           </div>
           <div>
-            <h3>For a whole company</h3>
+            <svg class="sketch" viewBox="0 0 96 72" aria-hidden="true">
+              <path d="M27 18v37m37-36v5q0 12-12 12H39q-12 0-12 12" />
+              <circle cx="27" cy="15" r="8" fill="#dceaff" />
+              <circle cx="27" cy="57" r="8" fill="#2859c7" />
+              <circle cx="64" cy="15" r="8" fill="white" />
+              <rect x="42" y="44" width="42" height="22" rx="7" fill="#dceaff" />
+              <path d="m56 51-5 4 5 4m14-8 5 4-5 4m-5-10-4 12" />
+            </svg>
+            <h3>Code review</h3>
             <p>
-              We connected QuickBooks and Metabase so finance could pull its own
-              numbers. I also lead technical planning for our AI cloud
-              architecture.
+              I led our team’s move to Claude Code and set up checks that run
+              before we open a pull request. AI flags issues. An engineer decides
+              what ships.
             </p>
           </div>
           <div>
-            <h3>For small businesses</h3>
+            <svg class="sketch" viewBox="0 0 96 72" aria-hidden="true">
+              <rect x="15" y="13" width="60" height="50" rx="7" fill="#dceaff" />
+              <path d="M16 28h58M29 7v12m32-12v12" />
+              <path d="M27 39h1m10 0h1m10 0h1M27 50h1m10 0h1" stroke-width="4" />
+              <circle cx="69" cy="51" r="17" fill="white" />
+              <path d="M69 41v10l8 5" stroke-width="3" />
+            </svg>
+            <h3>Month-end automation</h3>
             <p>
-              For Legacy Property Services, I automated month-end reporting and
-              wrote routines powered by Claude. With new QuickBooks integrations,
-              that saved the team hundreds of hours.
+              I automated month-end reports for Legacy Property Services.
+              The Claude routines and QuickBooks integrations I built saved
+              the team hundreds of hours.
             </p>
           </div>
         </div>

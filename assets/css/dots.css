@@ -1,7 +1,11 @@
 /* Homepage only: blue dots as ink on a pale page. */
+body {
+  --paper: #fbfcff;
+}
 main {
+  --section-gap: clamp(64px, 7vw, 104px);
   display: grid;
-  gap: clamp(72px, 9vw, 136px);
+  gap: var(--section-gap);
   padding: 0 var(--gutter) clamp(48px, 6vw, 88px);
 }
 main section {
@@ -23,53 +27,112 @@ main section {
 }
 
 .hero {
-  display: grid;
-  grid-template:
-    "name photo" auto
-    "copy photo" auto / minmax(0, 0.95fr) minmax(0, 1.05fr);
-  align-content: center;
-  gap: 24px clamp(24px, 3vw, 48px);
-  margin-inline: calc(-1 * var(--gutter));
-  padding: clamp(48px, 5vw, 88px) var(--gutter) clamp(56px, 6vw, 100px);
-  overflow: clip;
-  background: radial-gradient(ellipse 45% 66% at 76% 55%, #dbe6ff, transparent);
-  border-bottom: 1px solid var(--line);
-}
-.hero-title {
-  grid-area: name;
-  align-self: end;
-  z-index: 1;
-}
-.location {
+  --photo-size: clamp(120px, 10vw, 154px);
+  --photo-top: clamp(56px, 4.5vw, 86px);
   display: flex;
+  position: relative;
+  isolation: isolate;
+  flex-direction: column;
   align-items: center;
-  gap: 7px;
-  margin-bottom: 22px;
-  color: var(--soft-ink);
-  font-size: 16px;
-  font-weight: 500;
+  text-align: center;
+  margin-inline: calc(-1 * var(--gutter));
+  padding: var(--photo-top) var(--gutter) clamp(60px, 5.6vw, 100px);
+  overflow: clip;
+  background: linear-gradient(#f4f8ff, #edf4ff 48%, var(--paper));
 }
-.location .icon {
-  color: var(--blue);
+.wave-canvas {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: calc(var(--photo-top) + var(--photo-size) / 2);
+  transform: translateY(-50%);
+  width: 100%;
+  height: clamp(160px, 16vw, 238px);
+  opacity: 0.68;
+  mask-image:
+    linear-gradient(90deg, #000, #000a 29%, #0001 49%, #000a 71%, #000),
+    linear-gradient(transparent, #000 10% 81%, transparent 99%);
+  mask-composite: intersect;
+}
+.hero .pic {
+  width: var(--photo-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px white, 0 6px 30px #25488920;
+  object-fit: cover;
 }
 .hero h1 {
-  width: min-content;
-  font-size: clamp(78px, 9.4vw, 136px);
-  line-height: 0.85;
-  letter-spacing: -0.018em;
+  font-size: clamp(75px, 7.9vw, 118px);
+  line-height: 1;
+  word-spacing: 0.035em;
+  margin: 24px 0 10px;
 }
-.hero h1 span {
-  white-space: nowrap;
-}
-.hero h1 span::after {
-  content: "";
+.hero h1::after {
   display: inline-block;
-  width: 0.15em;
-  height: 0.15em;
-  margin-left: 0.045em;
+  content: "";
+  width: 0.115em;
+  aspect-ratio: 1;
   border-radius: 50%;
-  background: #3766df;
+  background: #3564d9;
+  margin-left: 0.04em;
 }
+.hero .title {
+  font: 550 clamp(23px, 2vw, 30px) / 1.22 var(--display);
+  color: var(--blue);
+  letter-spacing: -0.012em;
+  text-wrap: wrap;
+}
+.hero .intro {
+  max-width: 31em;
+  font-size: clamp(18px, 1.43vw, 21px);
+  margin-top: 21px;
+  line-height: 1.5;
+  color: #304766;
+  text-wrap: balance;
+}
+.hero .actions {
+  gap: 14px;
+  margin-top: 30px;
+  font-size: 17px;
+  justify-content: center;
+}
+.hero .button {
+  gap: 9px;
+  min-height: 50px;
+}
+.hero .button:not(.button-outline) {
+  background-color: var(--blue);
+  border-color: var(--blue);
+}
+.hero .button:not(.button-outline):hover {
+  background-color: var(--ink);
+}
+
+.examples {
+  margin-top: calc(-1 * var(--section-gap));
+  padding-top: clamp(40px, 4.5vw, 60px);
+  border-top: 1px solid var(--line);
+}
+.examples p {
+  color: var(--soft-ink);
+}
+.examples h2 {
+  text-align: center;
+}
+.examples .columns {
+  margin-top: clamp(28px, 3vw, 44px);
+}
+.sketch {
+  display: block;
+  width: 84px;
+  stroke: var(--blue);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.4;
+  fill: none;
+  margin: 0 0 20px -12px;
+}
+
 .dot-art {
   position: relative;
   display: block;
@@ -87,99 +150,6 @@ main section {
 .dot-art canvas + img {
   opacity: 0;
   pointer-events: none;
-}
-.portrait {
-  grid-area: photo;
-  place-self: center;
-  width: 100%;
-}
-.portrait canvas {
-  inset: -16% auto auto -24%;
-  width: 188%;
-  height: 132%;
-}
-.hero-copy {
-  grid-area: copy;
-  z-index: 1;
-  display: grid;
-  align-content: start;
-  gap: 18px;
-  max-width: 25em;
-  font-size: clamp(18px, 1.4vw, 20px);
-  color: var(--soft-ink);
-  line-height: 1.5;
-}
-.hero .actions {
-  padding-top: 12px;
-  font-size: 17px;
-}
-.role {
-  color: var(--blue);
-  font: 600 clamp(21px, 1.86vw, 27px) / 1.25 var(--display);
-  letter-spacing: -0.015em;
-  text-wrap: wrap;
-}
-.role span {
-  display: inline-block;
-  white-space: nowrap;
-}
-
-.agents {
-  display: grid;
-  grid-template-columns: 2fr 3fr;
-  column-gap: clamp(32px, 4vw, 60px);
-  align-items: center;
-}
-.agents-copy {
-  display: grid;
-  gap: 16px;
-  max-width: 27em;
-}
-.agent-film {
-  position: relative;
-  /* Fit the entire 4:3 film, including the counter, above a landscape phone's toolbar. */
-  width: 100%;
-  max-width: 112svh;
-  justify-self: center;
-}
-.agent-film video {
-  width: 100%;
-}
-/* With JS off, leave the native player and its controls in their original colors. */
-.agent-film:has(video:not([controls])) {
-  /* Inset the tint to avoid hairlines at fractional video sizes in Safari. */
-  background: linear-gradient(120deg, var(--ink), var(--blue)) center /
-    calc(100% - 2px) calc(100% - 2px) no-repeat;
-  mix-blend-mode: multiply;
-}
-.agent-film video:not([controls]) {
-  /* Turn the dark film into blue ink and let the paper show through. */
-  filter: grayscale(1) contrast(1.24) invert(1);
-  mix-blend-mode: screen;
-}
-.agent-film button {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: end;
-  padding: 6px;
-}
-.agent-film .icon {
-  width: 40px;
-  height: 40px;
-  padding: 10px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: white;
-  color: var(--blue);
-  fill: currentColor;
-  stroke: none;
-}
-.agent-film button:not(.show-play) .icon {
-  visibility: hidden;
-}
-.agents .columns {
-  grid-column: 1 / -1;
 }
 
 .columns {
@@ -482,21 +452,24 @@ details > summary:hover {
   text-underline-offset: 0.16em;
 }
 
-/* Wide phones in landscape have room for the explanation beside the film. */
-@media (max-width: 699px), (max-width: 860px) and (min-height: 501px) {
-  .agents {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .agents-copy {
-    max-width: 36em;
-    margin-bottom: 20px;
-  }
-}
 @media (max-width: 860px) {
   .hero .button {
-    gap: 8px;
     padding-inline: 14px;
-    font-size: 16px;
+  }
+  .examples .columns {
+    gap: 32px;
+    width: min(100%, 32em);
+    margin-inline: auto;
+  }
+  .examples .columns > div {
+    display: grid;
+    grid-template-columns: 78px 1fr;
+    column-gap: 16px;
+  }
+  .sketch {
+    width: 100%;
+    grid-row: span 2;
+    margin: 0;
   }
   .columns,
   .rows > li,
@@ -508,48 +481,39 @@ details > summary:hover {
     gap: 28px;
   }
 }
-/* The name and portrait share the first row, so both show before any scrolling. */
 @media (max-width: 720px) {
   .hero {
-    grid-template:
-      "name photo" auto
-      "copy copy" auto / minmax(0, 1fr) minmax(0, 1fr);
-    gap: 24px 0;
-    padding-block: 36px 44px;
-    background: radial-gradient(ellipse 66% 45% at 82% 26%, #dbe6ff, transparent);
+    --photo-top: 36px;
+    --photo-size: 108px;
+    padding-bottom: 44px;
   }
-  .hero-title {
-    align-self: center;
-  }
-  .location {
-    font-size: 14px;
-    gap: 4px;
-    margin-bottom: 14px;
+  .wave-canvas {
+    height: 148px;
   }
   .hero h1 {
-    font-size: min(14vw, 100px);
-    line-height: 0.9;
+    font-size: clamp(40px, 14.35vw, 86px);
+    margin-top: 21px;
   }
-  .portrait {
-    width: 110%;
-    justify-self: start;
+  .hero .title {
+    font-size: clamp(19px, 5.6vw, 25px);
+    max-width: 100%;
   }
-  .hero-copy {
-    gap: 14px;
-    font-size: 17px;
-    max-width: 32em;
-  }
-  .role {
-    font-size: 23px;
+  .hero .intro {
+    font-size: clamp(16px, 4.35vw, 18px);
+    line-height: 1.48;
+    margin-top: 17px;
+    max-width: 24em;
+    text-wrap: pretty;
   }
   .hero .actions {
+    margin-top: 22px;
     gap: 10px;
-    padding-top: 8px;
     font-size: 16px;
   }
   .hero .button {
-    min-height: 48px;
-    padding-inline: clamp(10px, 12vw - 28px, 24px);
+    min-height: 47px;
+    gap: 7px;
+    padding: 0 clamp(9px, 4.5vw, 24px);
   }
   .figure .dot-art {
     margin-bottom: 18px;
@@ -573,6 +537,26 @@ details > summary:hover {
     top: 34%;
   }
 }
+@media (max-width: 520px) {
+  .examples h2 {
+    text-align: left;
+  }
+  .examples .columns > div {
+    grid-template-columns: 52px 1fr;
+    gap: 10px 12px;
+    align-items: center;
+  }
+  .examples .columns h3 {
+    margin: 0;
+    font-size: 22px;
+  }
+  .sketch {
+    grid-row: auto;
+  }
+  .examples .columns p {
+    grid-column: 1 / -1;
+  }
+}
 @media (max-width: 380px) {
   .comparison button {
     padding: 0 5px;
@@ -582,6 +566,33 @@ details > summary:hover {
   .comparison-pages,
   .comparison-devices {
     gap: 0;
+  }
+}
+
+@media (max-width: 365px) {
+  .hero {
+    --photo-top: 20px;
+    --photo-size: 92px;
+    padding-bottom: 28px;
+  }
+  .wave-canvas {
+    height: 115px;
+  }
+  .hero h1 {
+    margin-block: 18px 8px;
+  }
+  .hero .intro {
+    margin-top: 12px;
+  }
+  .hero .title {
+    font-size: 18px;
+  }
+  .hero .actions {
+    margin-top: 17px;
+  }
+  .hero .button {
+    font-size: 15px;
+    padding-inline: 13px;
   }
 }
 
@@ -598,7 +609,7 @@ details > summary:hover {
   .header-resume,
   .actions,
   .dot-art canvas,
-  .agent-film,
+  .wave-canvas,
   .comparison-details,
   .photo-preview {
     display: none !important;
