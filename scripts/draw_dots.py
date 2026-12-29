@@ -15,9 +15,9 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 ASSETS = Path(__file__).resolve().parent.parent / 'assets'
 BLUE = '#1b36f5'
-FIGURE = '$119.6M'
+FIGURE = '$147.2M'
 FILM_SPACING = 6.75
-FUNDED_APPLICATIONS = 1087
+FUNDED_APPLICATIONS = 1316
 PORTRAIT_CROP = (46, 0, 586, 540)
 PORTRAIT_SIZE = 1000
 PORTRAIT_SPACING = 9.6
