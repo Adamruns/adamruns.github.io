@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Homepage options | Adam Smith</title>
+    <meta name="description" content="See four homepage designs for Adam Smith and try different headers." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Homepage options | Adam Smith" />
+    <meta property="og:description" content="See four homepage designs for Adam Smith and try different headers." />
+    <meta property="og:url" content="https://adamruns.com/options/" />
+    <meta property="og:image" content="https://adamruns.com/options/images/options.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Homepage options | Adam Smith" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/css/style.css?v=26" />
+    <style>
+      body {
+        background: #142239;
+        color: white;
+        padding: clamp(16px, 3vw, 36px) clamp(14px, 4vw, 56px) 36px;
+      }
+      main { max-width: 1220px; margin: auto; }
+      .top, .name, .mix { display: flex; align-items: center; }
+      .top { justify-content: space-between; gap: 12px; margin-bottom: clamp(20px, 3vw, 36px); }
+      h1 { font-size: clamp(22px, 4.6vw, 46px); font-weight: 620; line-height: 1.05; }
+      a { text-decoration: none; }
+      .mix {
+        flex: none;
+        gap: 9px;
+        min-height: 44px;
+        padding: 0 18px;
+        font-weight: 600;
+        border: 1px solid #94abd3;
+        border-radius: 24px;
+        color: #e1ebff;
+      }
+      .mix:hover { color: white; border-color: white; }
+      a:focus-visible { outline-color: #c7dafe; }
+      .options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(18px, 2.5vw, 36px) clamp(12px, 2.5vw, 32px);
+      }
+      .design {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(8px, 1.2vw, 14px);
+        color: white;
+        border-radius: 8px;
+      }
+      .name {
+        gap: clamp(6px, 1vw, 12px);
+        font: 570 clamp(16px, 2vw, 24px)/1.1 var(--display);
+        letter-spacing: -0.02em;
+      }
+      .name b {
+        display: grid;
+        place-items: center;
+        width: 1.5em;
+        height: 1.5em;
+        border-radius: 50%;
+        color: #142239;
+        background: #c7dafe;
+      }
+      .name .icon { margin-left: auto; color: #c7dafe; }
+      picture {
+        flex: 1;
+        overflow: hidden;
+        border-radius: clamp(7px, 1vw, 12px);
+        background: var(--sheet);
+      }
+      .design:hover { color: #c7dafe; }
+      .design:hover picture { box-shadow: 0 0 0 3px #87acff; }
+      picture img { width: 100%; clip-path: inset(0 0 2px); }
+      @media (max-width: 680px) {
+        .mix { padding: 0 12px; font-size: 14px; }
+        .name { font-size: clamp(14px, 4vw, 19px); }
+        .extra, .mix .icon { display: none; }
+      }
+      @media (max-width: 355px) {
+        h1 { font-size: 20px; }
+        .mix { padding: 0 9px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="top">
+        <h1>Homepage options</h1>
+        <a class="mix" href="mix/">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 7h4m6 0h8M3 17h8m6 0h4" /><circle cx="10" cy="7" r="3" /><circle cx="14" cy="17" r="3" />
+          </svg>
+          Mix &amp; match
+        </a>
+      </div>
+      <nav class="options" aria-label="Open a full homepage">
+        <a class="design" href="a/">
+          <span class="name">
+            <b>A</b>
+            <span>Headshot<span class="extra"> + initials</span></span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg>
+          </span>
+          <picture style="--sheet: #fafaf8">
+            <source media="(max-width: 680px)" srcset="images/a.webp" width="585" height="983" />
+            <img src="images/a.jpg" width="1200" height="630" alt="" />
+          </picture>
+        </a>
+        <a class="design" href="b/">
+          <span class="name">
+            <b>B</b>
+            <span>Dot wave</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg>
+          </span>
+          <picture style="--sheet: #f2f5fb">
+            <source media="(max-width: 680px)" srcset="images/b.webp" width="585" height="965" />
+            <img src="images/b.jpg" width="1200" height="630" alt="" />
+          </picture>
+        </a>
+        <a class="design" href="c/">
+          <span class="name">
+            <b>C</b>
+            <span>Name only</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg>
+          </span>
+          <picture style="--sheet: #fcfbf7">
+            <source media="(max-width: 680px)" srcset="images/c.webp" width="585" height="861" />
+            <img src="images/c.jpg" width="1200" height="630" alt="" />
+          </picture>
+        </a>
+        <a class="design" href="d/">
+          <span class="name">
+            <b>D</b>
+            <span>Candid<span class="extra"> photo</span></span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg>
+          </span>
+          <picture style="--sheet: #eaf2ff">
+            <source media="(max-width: 680px)" srcset="images/d.webp" width="585" height="921" />
+            <img src="images/d.jpg" width="1200" height="630" alt="" />
+          </picture>
+        </a>
+      </nav>
+    </main>
+  </body>
+</html>
